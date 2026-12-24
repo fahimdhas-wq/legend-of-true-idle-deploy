@@ -1,22 +1,15 @@
-# Build outputs
 node_modules/
-target/
 dist/
-*.js.map
-*.d.ts
-
-# TS verify temp
-trueidle-ts/.verify-dist/
-trueidle-ts/.verify-dist/
-
-# Rust
-**/Cargo.lock
-
-# OS
-.DS_Store
-Thumbs.db
-
-# IDE
-.idea/
-*.iml
-.vscode/
+.verify-dist/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.ttf
+*.otf
+*.woff
+*.woff2
+/Cargo.lock
+trueidle-engine/target/
+deps/

@@ -1,5 +1,17 @@
 # True IDLE — Kotlin → TypeScript + Rust Transform Project
 
+
+> **Update 2026-12-24 — UI fixes, Kotlin chrome parity, Rust engine active again**
+>
+> - TypeScript UI: `main.ts` now loads `style.css` and `ui/styles.css`. Before this the app had no CSS.
+> - Boot screen renders once and keeps its state through all four stages.
+> - `GameUI` no longer calls itself in a loop. It renders only the active tab and uses one delegated click handler, so tab switches and buttons work while the game re-renders.
+> - TRAINING, CLASS, STATS, ARSENAL and SYSTEM now show real screens instead of placeholder text.
+> - Top bar and bottom bar now follow `TrueIdleAppChrome.kt`: TRUE IDLE wordmark, gold credit badge, neon diamond badge, 48dp settings shortcut with daily dot, evenly spaced tabs with 18px icons and a 2px neon top line.
+> - Theme and CSS follow `Tokens.kt` / `SciFiPanel.kt`: sharp corners, 1px outline, chamfered action buttons and currency chips, 3x11 panel accent bar, modal scrim, raised-surface panels.
+> - Rust engine is active again: `cd trueidle-engine && cargo test --lib` passes (91 tests).
+> - Gates: `npx tsc --noEmit` passes, `npm run build` passes, `cargo test --lib` passes (91).
+
 *2026-12-23 · working playbook for the Kotlin → TS + Rust job.*
 
 This is the single place that explains **how** to transform the Kotlin True IDLE game into a TypeScript web runtime plus a Rust logic library in a professional, repeatable way, using the existing artifacts as the starting point.
@@ -9,7 +21,7 @@ This is the single place that explains **how** to transform the Kotlin True IDLE
 - **Project root**: `D:/noob21-wegame/`
 - **Kotlin reference**: `D:/noob21-wegame/kotlin-reference/` (the original Kotlin source, archived for reference only)
 - **Rust crate**: `D:/noob21-wegame/trueidle-engine/` — pure logic library, `cargo test --lib` passes (91 tests)
-- **TypeScript**: `D:/noob21-wegame/trueidle-ts/` — web game, Vite + cyberpunk UI, `npx tsc --noEmit` passes
+- **TypeScript**: `D:/noob21-wegame/trueidle-ts/` — web game, Vite + cyberpunk UI, `npx tsc --noEmit` and `npm run build` pass, CSS loaded via `src/main.ts`
 - **Docs**: `D:/noob21-wegame/docs/` — all port documentation, audit reports, plans
 - **Web game UI (future)**: `D:/noob21-wegame/html-game/` — placeholder for browser UI work
 - **Runtime port**: `http://localhost:5173` (Vite dev server from `trueidle-ts/`)
