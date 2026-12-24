@@ -10,14 +10,14 @@ import * as balanceMod from "../core/Balance";
 import * as combatMathMod from "../core/CombatMath";
 import * as xpCurvesMod from "../core/XpCurves";
 import { exportSave, importSave, loadSave, saveSave } from "../save/adapter";
+import { shellHTML, bindShell, TopBar, BottomBar } from ".";
+import { playSound } from "./audio";
+import { SoundEffectTag } from "./audio/SoundEffect";
+import { combatShellHTML } from "./screens/CombatScreen";
 
 const balance = balanceMod as any;
 const combatMath = combatMathMod as any;
 const xpCurves = xpCurvesMod as any;
-
-function localFmt(v: unknown, _a?: unknown, _b?: unknown): string {
-  return fmtShort(v as any);
-}
 
 function localFmtShort(v: unknown): string {
   return fmtShort(v as any);
@@ -26,6 +26,7 @@ function localFmtShort(v: unknown): string {
 export class GameUI {
   private container!: HTMLElement;
   private engine: Engine;
+  private activeTab: string = "combat";
 
   constructor(engine: Engine) {
     this.engine = engine;
@@ -48,86 +49,60 @@ export class GameUI {
   render(state: GameState) {
     const html = this.buildHTML(state);
     this.container.innerHTML = html;
+    this.bindShellTabs(state);
     this.bindEvents(state);
   }
 
   private buildHTML(s: GameState): string {
-    const fmt = localFmt;
     const fmtShort = localFmtShort;
     const isHeroVisible = s.meta.hasCompletedBootSequence;
 
+    if (!isHeroVisible) {
+      return this.bootShellHTML(s);
+    }
+
+    const topBarHTML = TopBar.render({
+      playerName: s.meta.playerName,
+      gold: fmtShort(s.player.gold),
+      diamonds: fmtShort(s.player.diamonds),
+      level: String(s.player.lvl),
+      floor: String(stageFn.floorOf(s.player.stageIndex)),
+      hasBootCompleted: true,
+    });
+
+    const combatBodyHTML = combatShellHTML(s, topBarHTML, this.tabContentHTML(s));
+    return combatBodyHTML;
+  }
+
+  private bootShellHTML(s: GameState): string {
+    const topBarHTML = TopBar.render({
+      playerName: s.meta.playerName,
+      gold: fmtShort(s.player.gold),
+      diamonds: fmtShort(s.player.diamonds),
+      level: String(s.player.lvl),
+      floor: String(stageFn.floorOf(s.player.stageIndex)),
+      hasBootCompleted: false,
+    });
+
     return `
-      <div class="cyber-bg">
-        ${!isHeroVisible ? this.bootScreenHTML(s) : ""}
-        ${isHeroVisible ? `
-          <div class="top-bar">
-            <div class="brand">
-              <span class="logo">T</span>
-              <span class="title">TRUE IDLE</span>
-              ${s.meta.hasCompletedBootSequence ? `<span class="player-tag">${s.meta.playerName}</span>` : ""}
-            </div>
-            <div class="currency-row">
-              <div class="badge gold">
-                <span class="icon">CR</span>
-                <span class="value">${fmtShort(s.player.gold)}</span>
-              </div>
-              <div class="badge diamond">
-                <span class="icon">DIA</span>
-                <span class="value">${fmtShort(s.player.diamonds)}</span>
-              </div>
-            </div>
-            <div class="top-right">
-              <div class="stat-pill">LV ${s.player.lvl}</div>
-              <div class="stat-pill">FLOOR ${stageFn.floorOf(s.player.stageIndex)}</div>
-            </div>
-          </div>
+      <div class="shell">
+        ${topBarHTML}
+        <div class="shell-main">
+          ${this.bootScreenHTML(s)}
+        </div>
+      </div>
+    `;
+  }
 
-          <div class="main-content">
-            <div class="left-panel">
-              ${this.combatStageHTML(s)}
-            </div>
-            <div class="center-panel">
-              ${this.hudOverlayHTML(s)}
-              ${this.offlineDialogHTML(s)}
-            </div>
-            <div class="right-panel">
-              ${this.playerCardHTML(s)}
-            </div>
-          </div>
-
-          <div class="bottom-bar">
-            <div class="tab-row">
-              <button class="tab active" data-tab="combat">COMBAT</button>
-              <button class="tab" data-tab="training">TRAINING</button>
-              <button class="tab" data-tab="class">CLASS</button>
-              <button class="tab" data-tab="stats">STATS</button>
-              <button class="tab" data-tab="inventory">ARSENAL</button>
-              <button class="tab" data-tab="settings">SYSTEM</button>
-              <button class="tab" data-tab="alchemy">ALCHEMY</button>
-            </div>
-            <div class="tab-content">
-              ${this.combatTabHTML(s)}
-              ${this.trainingTabHTML(s)}
-              ${this.classTabHTML(s)}
-              ${this.statsTabHTML(s)}
-              ${this.inventoryTabHTML(s)}
-              ${this.settingsTabHTML(s)}
-              ${this.alchemyTabHTML(s)}
-            </div>
-          </div>
-
-          <div class="log-panel">
-            <div class="log-header">COMBAT LOG</div>
-            <div class="log-entries">
-              ${s.logs.slice(-20).map(l => `
-                <div class="log-entry log-${l.type}">
-                  <span class="log-time">${new Date(l.timestampMs).toLocaleTimeString()}</span>
-                  <span class="log-text">${l.text}</span>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        ` : ""}
+  private tabContentHTML(s: GameState): string {
+    return `
+      <div class="tab-content" id="tabContent">
+        ${this.combatTabHTML(s)}
+        ${this.trainingTabHTML(s)}
+        ${this.classTabHTML(s)}
+        ${this.statsTabHTML(s)}
+        ${this.inventoryTabHTML(s)}
+        ${this.settingsTabHTML(s)}
       </div>
     `;
   }
@@ -158,9 +133,6 @@ export class GameUI {
   private combatStageHTML(s: GameState): string {
     const m = s.monster;
     const d = derivedStats(s);
-    const combatMath = {} as any;
-    const balance = {} as any;
-    const xpCurves = {} as any;
     const pct = m.maxHp > 0 ? (m.hp / m.maxHp * 100) : 0;
     const playerPct = d.maxHp > 0 ? (s.player.hp / d.maxHp * 100) : 0;
 
@@ -221,12 +193,12 @@ export class GameUI {
 
           ${s.beasts.beasts.length > 0 ? `
             <div class="beast-squad">
-              <div class="squad-title">COMPANION BEASTS (${s.beasts.beasts.length}/${balance.beastCap})</div>
+              <div class="squad-title">COMPANION BEASTS (${s.beasts.beasts.length}/${balance?.beastCap ?? 100})</div>
               ${s.beasts.beasts.map(b => `
                 <div class="beast-card">
                   <div class="beast-rank rank-${b.rank}">★${b.stars}</div>
                   <div class="beast-name">${b.name}</div>
-                  <div class="beast-rank-name">${b.rankName}</div>
+                  <div class="beast-rank-name">${b.rankName ?? `Rank ${b.rank}`}</div>
                   <div class="beast-stats">
                     <span>Lv ${b.lvl}</span>
                     <span>${fmtShort(b.dps * b.rank * (1 + (b.stars-1)*0.25))} DPS</span>
@@ -884,6 +856,35 @@ export class GameUI {
     `;
   }
 
+  private bindShellTabs(state: GameState) {
+    const s = state;
+    bindShell(
+      this.container,
+      (tab: string) => {
+        const current = this.engine.getState();
+        const effect = (tab === "combat" ? "NAV_COMBAT"
+          : tab === "training" ? "NAV_TRAINING"
+          : tab === "class" ? "NAV_CLASS"
+          : tab === "stats" ? "NAV_STATS"
+          : tab === "inventory" ? "NAV_ARSENAL"
+          : tab === "settings" ? "NAV_SETTINGS"
+          : "NAV_COMBAT") as SoundEffectTag;
+        const automation = current.automation;
+        const audioState = {
+          enabled: automation.soundEnabled,
+          masterPct: automation.masterVolumePct,
+          sfxPct: automation.sfxVolumePct,
+          celebrations: automation.celebrationSoundsEnabled,
+        } as const;
+        playSound(audioState, effect, true, false);
+        if (this.activeTab !== tab) {
+          this.activeTab = tab;
+          this.engine.getState();
+        }
+      }
+    );
+  }
+
   private bindEvents(_s: GameState) {
     const engine = this.engine;
     const getState = () => engine.getState();
@@ -959,14 +960,6 @@ export class GameUI {
         if (e.key === "Enter" && bootBtn) bootBtn.click();
       });
     }
-
-    // Tab navigation
-    document.querySelectorAll("[data-tab]").forEach(btn => {
-      const tabBtn = btn as HTMLButtonElement;
-      tabBtn.addEventListener("click", () => {
-        render();
-      });
-    });
 
     // Talent buttons
     document.querySelectorAll("[data-talent]").forEach(btn => {
@@ -1355,7 +1348,7 @@ export class GameUI {
       });
     })
 
-        // Export / Import / Reset
+    // Export / Import / Reset
     const exportBtn = document.getElementById("exportSave") as HTMLButtonElement;
     if (exportBtn) {
       exportBtn.onclick = () => {
