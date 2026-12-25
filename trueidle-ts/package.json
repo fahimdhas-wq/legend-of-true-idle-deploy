@@ -1,0 +1,15 @@
+{
+  "name": "trueidle-wgame",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "rust-import-fence": "node ../scripts/rust_import_fence.mjs",
+    "test:rust": "cargo test --lib --manifest-path ../trueidle-engine/Cargo.toml"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vite": "^8.4.5"
+  }
+}
