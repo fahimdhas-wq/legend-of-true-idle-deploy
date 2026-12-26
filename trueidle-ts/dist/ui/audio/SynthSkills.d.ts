@@ -1,1 +1,0 @@
-export { SynthSkills } from "./SoundSynth";

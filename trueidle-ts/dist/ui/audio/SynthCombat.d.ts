@@ -1,1 +1,0 @@
-export { SynthCombat } from "./SoundSynth";
