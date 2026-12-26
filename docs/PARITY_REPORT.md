@@ -8,15 +8,15 @@ This is a locator, not a proof: a matching name can still have a different formu
 
 | Folder | Files | Functions | Missing in TS | Missing in Rust | Constants | Missing in TS | Missing in Rust | Types | Missing in TS | Missing in Rust |
 |---|---|---|---|---|---|---|---|---|---|---|
-| core | 54 | 308 | 121 | 144 | 272 | 115 | 129 | 90 | 50 | 51 |
-| engine | 30 | 330 | 37 | 141 | 46 | 1 | 3 | 29 | 7 | 9 |
-| data | 3 | 15 | 12 | 12 | 5 | 0 | 2 | 14 | 5 | 7 |
-| model | 13 | 11 | 6 | 2 | 9 | 9 | 3 | 50 | 7 | 3 |
-| runtime | 6 | 18 | 15 | 15 | 6 | 6 | 6 | 8 | 8 | 8 |
-| viewmodel | 3 | 178 | 47 | 105 | 8 | 7 | 7 | 1 | 1 | 1 |
-| ui | 172 | 490 | 472 | 474 | 69 | 63 | 64 | 137 | 137 | 137 |
+| core | 54 | 308 | 28 | 141 | 272 | 43 | 128 | 90 | 9 | 51 |
+| engine | 30 | 330 | 27 | 76 | 46 | 0 | 3 | 29 | 5 | 6 |
+| data | 3 | 15 | 7 | 11 | 5 | 0 | 2 | 14 | 5 | 7 |
+| model | 13 | 11 | 1 | 2 | 9 | 5 | 3 | 50 | 2 | 3 |
+| runtime | 6 | 18 | 12 | 15 | 6 | 6 | 6 | 8 | 8 | 8 |
+| viewmodel | 3 | 178 | 39 | 91 | 8 | 5 | 7 | 1 | 0 | 1 |
+| ui | 172 | 490 | 364 | 474 | 69 | 34 | 64 | 137 | 45 | 137 |
 
-Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missing in TS 138, in Rust 150; types missing in TS 80, in Rust 81.
+Totals excluding ui/: functions missing in TS 119, in Rust 341; constants missing in TS 59, in Rust 149; types missing in TS 31, in Rust 78.
 
 ## Per-file detail (non-ui)
 ### core/AppLog.kt
@@ -31,25 +31,17 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - Rust types: AwayWindow
 
 ### core/BackgroundCost.kt
-- TS functions: batteryPctPerHour
 - Rust functions: batteryPctPerHour
-- TS constants: ASSUMED_CORE_MA, SERVICE_OVERHEAD_MA, ASSUMED_BATTERY_MAH, LOW_FACTOR, HIGH_FACTOR
 - Rust constants: ASSUMED_CORE_MA, SERVICE_OVERHEAD_MA, ASSUMED_BATTERY_MAH, LOW_FACTOR, HIGH_FACTOR
-- TS types: BackgroundCost
 - Rust types: BackgroundCost
 
 ### core/BeastRankConfig.kt
-- TS functions: isKnown, colorFor, glowFor
 - Rust functions: isKnown, colorFor, glowFor
-- TS constants: MIN_CONTRAST_SURFACE_ARGB
 - Rust constants: MIN_CONTRAST_SURFACE_ARGB
-- TS types: BeastRankConfig
 - Rust types: BeastRankConfig
 
 ### core/BeastSalvage.kt
-- TS functions: totalBones, totalGold
 - Rust functions: totalBones, totalGold
-- TS types: BeastSalvage
 - Rust types: BeastSalvage
 
 ### core/BigNumberFormatter.kt
@@ -61,15 +53,12 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - Rust types: CacheStats
 
 ### core/CombatMath.kt
-- TS functions: dpsBreakdown
 - Rust functions: dpsBreakdown
 - TS types: DpsBreakdown
 - Rust types: DpsBreakdown
 
 ### core/CombatSpeed.kt
-- TS functions: requiredLevelFor, visualAnimationScale, visualCyclesPerSecond
 - Rust functions: visualAnimationScale, visualCyclesPerSecond
-- TS constants: DAGGER_MIN_CYCLES_PER_SEC, DAGGER_MAX_CYCLES_PER_SEC, UNARMED_MIN_CYCLES_PER_SEC, UNARMED_MAX_CYCLES_PER_SEC, RIFLE_MIN_CYCLES_PER_SEC, RIFLE_MAX_CYCLES_PER_SEC, MINIGUN_MIN_CYCLES_PER_SEC, MINIGUN_MAX_CYCLES_PER_SEC, MONSTER_MIN_CYCLES_PER_SEC, MONSTER_MAX_CYCLES_PER_SEC
 - Rust constants: DAGGER_MIN_CYCLES_PER_SEC, DAGGER_MAX_CYCLES_PER_SEC, UNARMED_MIN_CYCLES_PER_SEC, UNARMED_MAX_CYCLES_PER_SEC, RIFLE_MIN_CYCLES_PER_SEC, RIFLE_MAX_CYCLES_PER_SEC, MINIGUN_MIN_CYCLES_PER_SEC, MINIGUN_MAX_CYCLES_PER_SEC, MONSTER_MIN_CYCLES_PER_SEC, MONSTER_MAX_CYCLES_PER_SEC
 
 ### core/ContentCatalog.kt
@@ -83,115 +72,83 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - TS functions: of
 
 ### core/Diagnostics.kt
-- TS functions: record, installUncaughtHandler, lastCrash, dump, reset
 - Rust functions: record, installUncaughtHandler, lastCrash, dump
-- TS types: Diagnostics
 - Rust types: Diagnostics
 
 ### core/DisciplineCategory.kt
-- TS types: DisciplineCategory
 - Rust types: DisciplineCategory
 
 ### core/Equipment.kt
-- TS functions: weaponDisplayRole
 - Rust functions: slotStatScore, weaponDisplayRole
 - TS constants: SLOT_WEAPON, SLOT_ARMOR, SLOT_RING, SLOT_AMULET
 - Rust constants: LEGACY_NAMES
 
 ### core/EquipmentAscendantCatalogue.kt
-- TS functions: buildAscendantArmorEntries, buildAscendantWeaponEntries, buildAscendantNodeEntries
 - Rust functions: buildAscendantArmorEntries, buildAscendantWeaponEntries, buildAscendantNodeEntries
-- TS types: EquipmentAscendantCatalogue
 - Rust types: EquipmentAscendantCatalogue
 
 ### core/EquipmentAssetIds.kt
-- TS constants: EQUIP_ICON_ATLAS, EQUIP_ICON_MK_STAGES, EQUIP_NANO_FED_ATLAS, EQUIP_NANO_ASCENDANT_ATLAS, EQUIP_NANO_TRANSCENDENT_ATLAS, EQUIP_NANO_UNIVERSAL_ATLAS, EQUIP_NANO_INFINITY_A_ATLAS, EQUIP_NANO_INFINITY_B_ATLAS, EQUIP_FED_ATLAS, EQUIP_ASCENDANT_ATLAS, EQUIP_TRANSCENDENT_ATLAS, EQUIP_UNIVERSAL_ATLAS, EQUIP_INFINITY_A_ATLAS, EQUIP_INFINITY_B_ATLAS, HERO_NANO_SUIT_BASE, HERO_ARMOR_FED, HERO_WEAPONS_FED
 - Rust constants: EQUIP_ICON_ATLAS, EQUIP_ICON_MK_STAGES, EQUIP_NANO_FED_ATLAS, EQUIP_NANO_ASCENDANT_ATLAS, EQUIP_NANO_TRANSCENDENT_ATLAS, EQUIP_NANO_UNIVERSAL_ATLAS, EQUIP_NANO_INFINITY_A_ATLAS, EQUIP_NANO_INFINITY_B_ATLAS, EQUIP_FED_ATLAS, EQUIP_ASCENDANT_ATLAS, EQUIP_TRANSCENDENT_ATLAS, EQUIP_UNIVERSAL_ATLAS, EQUIP_INFINITY_A_ATLAS, EQUIP_INFINITY_B_ATLAS, HERO_NANO_SUIT_BASE, HERO_ARMOR_FED, HERO_WEAPONS_FED
-- TS types: EquipmentAssetIds
 - Rust types: EquipmentAssetIds
 
 ### core/EquipmentFedCatalogue.kt
-- TS functions: stageRow, buildAllArmorEntries, buildAllWeaponEntries, buildAllNodeEntries
 - Rust functions: stageRow, buildAllArmorEntries, buildAllWeaponEntries, buildAllNodeEntries
-- TS types: EquipmentFedCatalogue
 - Rust types: EquipmentFedCatalogue
 
 ### core/EquipmentInfinityCatalogue.kt
-- TS functions: buildInfinityArmorEntries, buildInfinityWeaponEntries, buildInfinityNodeEntries
 - Rust functions: buildInfinityArmorEntries, buildInfinityWeaponEntries, buildInfinityNodeEntries
-- TS types: EquipmentInfinityCatalogue
 - Rust types: EquipmentInfinityCatalogue
 
 ### core/EquipmentMerger.kt
-- TS functions: groupUnequipped
 - Rust functions: starMultiplier, groupUnequipped
-- TS types: StackedEquipment
 - Rust types: StackedEquipment
 
 ### core/EquipmentPresentation.kt
-- TS functions: groupFor, positionFor, equippedGroupCount
 - Rust functions: groupFor, positionFor, equippedGroupCount
-- TS constants: WEAPON_GROUPS, GEAR_GROUPS, CANONICAL_SLOTS
 - Rust constants: WEAPON_GROUPS, GEAR_GROUPS, CANONICAL_SLOTS
-- TS types: EquipmentPresentationGroup, EquipmentPresentation
 - Rust types: EquipmentPresentationGroup, EquipmentPresentation
 
 ### core/EquipmentTierEvolution.kt
-- TS functions: stageForTier, markLabel, chevronCount, paletteForTier, effectivePulseStep, rankPaletteForTier, nanoPaletteForTier, nanoRankPaletteForTier, remapTemplatePixel, blendArgb
 - Rust functions: stageForTier, markLabel, chevronCount, paletteForTier, effectivePulseStep, rankPaletteForTier, nanoPaletteForTier, nanoRankPaletteForTier, remapTemplatePixel, blendArgb
-- TS constants: TEMPLATE_ALLOY_DARK, TEMPLATE_ALLOY_MID, TEMPLATE_ALLOY_LIGHT, TEMPLATE_ALLOY_HIGH, TEMPLATE_ENERGY_DEEP, TEMPLATE_ENERGY_DARK, TEMPLATE_ENERGY_MID, TEMPLATE_ENERGY_BRIGHT, TEMPLATE_TRIM_DARK, TEMPLATE_TRIM_MID, TEMPLATE_TRIM_BRIGHT, TEMPLATE_SEC_DARK, TEMPLATE_SEC_MID, TEMPLATE_SEC_BRIGHT
 - Rust constants: TEMPLATE_ALLOY_DARK, TEMPLATE_ALLOY_MID, TEMPLATE_ALLOY_LIGHT, TEMPLATE_ALLOY_HIGH, TEMPLATE_ENERGY_DEEP, TEMPLATE_ENERGY_DARK, TEMPLATE_ENERGY_MID, TEMPLATE_ENERGY_BRIGHT, TEMPLATE_TRIM_DARK, TEMPLATE_TRIM_MID, TEMPLATE_TRIM_BRIGHT, TEMPLATE_SEC_DARK, TEMPLATE_SEC_MID, TEMPLATE_SEC_BRIGHT
-- TS types: EquipmentTierEvolution, PaletteSpec
 - Rust types: EquipmentTierEvolution, PaletteSpec
 
 ### core/EquipmentTranscendentCatalogue.kt
-- TS functions: buildTranscendentArmorEntries, buildTranscendentWeaponEntries, buildTranscendentNodeEntries
 - Rust functions: buildTranscendentArmorEntries, buildTranscendentWeaponEntries, buildTranscendentNodeEntries
-- TS types: EquipmentTranscendentCatalogue
 - Rust types: EquipmentTranscendentCatalogue
 
 ### core/EquipmentUniversalCatalogue.kt
-- TS functions: buildUniversalArmorEntries, buildUniversalWeaponEntries, buildUniversalNodeEntries
 - Rust functions: buildUniversalArmorEntries, buildUniversalWeaponEntries, buildUniversalNodeEntries
-- TS types: EquipmentUniversalCatalogue
 - Rust types: EquipmentUniversalCatalogue
 
 ### core/EquipmentVisualCatalogue.kt
-- TS functions: anchorFor, mkStageForFamily, weaponSilhouetteForTier, byVisualId, entriesForSlot, fedColForTier, fedVariantDisplayName, resolve
 - Rust functions: anchorFor, mkStageForFamily, weaponSilhouetteForTier, byVisualId, entriesForSlot, fedColForTier, fedVariantDisplayName, resolve
 - Rust constants: ENTRIES
-- TS types: WeaponAnchorProfile, AtlasIconCoord, CatalogEntry, ResolutionResult
 - Rust types: EquipmentVisualCatalogue, WeaponAnchorProfile, AtlasIconCoord, CatalogEntry, ResolutionResult
 
 ### core/EquipmentVisualIdentity.kt
-- TS functions: resolveHelmetRowIndex, resolveBackAttachmentRowIndex, resolveWeaponSheetKind, resolveWeaponRowIndex, resolveNodeSpriteIndex, resolveProgressionRank, resolveFamilyFromKeywords, resolveHelmetFromKeywords, resolveWeaponFromKeywords, resolveArmorFamily, resolveHelmetSilhouette, resolveWeaponSilhouette, resolveBackAttachment, resolvePiece, describeVisualChange
 - Rust functions: resolveHelmetRowIndex, resolveBackAttachmentRowIndex, resolveWeaponSheetKind, resolveWeaponRowIndex, resolveNodeSpriteIndex, resolveProgressionRank, resolveFamilyFromKeywords, resolveHelmetFromKeywords, resolveWeaponFromKeywords, resolveArmorFamily, resolveHelmetSilhouette, resolveWeaponSilhouette, resolveBackAttachment, resolvePiece, describeVisualChange
-- TS types: ArmorVisualFamily, HelmetSilhouette, WeaponSilhouette, BackAttachmentKind, VisualProgressionRank, WeaponSheetKind, PieceVisualIdentity, EquipmentVisualIdentity
 - Rust types: ArmorVisualFamily, HelmetSilhouette, WeaponSilhouette, BackAttachmentKind, VisualProgressionRank, WeaponSheetKind, PieceVisualIdentity, EquipmentVisualIdentity
 
 ### core/ForgingCatalog.kt
 - TS functions: barFor, oreForBar
-- Rust functions: barFor, oreForBar, isBar, recipeForOre
+- Rust functions: barFor, oreForBar, recipeForOre
 - TS constants: MAX_BAR_TIER, SMELTING_UPGRADES, MERGE_UPGRADES
 - Rust constants: SMELT_RECIPES
 - Rust types: SmeltRecipe
 
 ### core/GameCaps.kt
-- TS constants: OFFLINE_CAP_HOURS, OFFLINE_EFFICIENCY_PCT
 - Rust constants: OFFLINE_CAP_HOURS, OFFLINE_EFFICIENCY_PCT
-- TS types: GameCaps
 - Rust types: GameCaps
 
 ### core/GameClock.kt
-- TS functions: wallMs, elapsedMs, snapshot
 - Rust functions: wallMs, elapsedMs, snapshot
-- TS types: GameClock, ClockSnapshot
 - Rust types: GameClock, ClockSnapshot
 
 ### core/GearEffects.kt
 - TS functions: traitFor
 - Rust functions: traitFor
-- TS types: GearTrait, GearEffects
+- TS types: GearEffects
 - Rust types: GearTrait, GearEffects
 
 ### core/HarvestXp.kt
@@ -201,16 +158,12 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 ### core/HerbCatalogInfo.kt
 - TS functions: canonicalHerbName, tierOfPotion, potionForHerb, shortEffectBadge, shortEffectForHerb, comparisonLine
 - Rust functions: canonicalHerbName, tierOfPotion, potionForHerb, shortEffectBadge, shortEffectForHerb, comparisonLine
-- TS types: HerbCatalogInfo
 - Rust types: HerbCatalogInfo
-
-### core/Ids.kt
-- TS functions: reset
 
 ### core/ItemCatalog.kt
 - TS functions: resource, isHerb, newResource
-- Rust functions: isBar, resource, isHerb, newResource
-- TS constants: STONE, COPPER_ORE, IRON_ORE, TIN_ORE, SILVER_ORE, GOLD_ORE, QUARTZ, EMERALD, RUBY, SAPPHIRE, LAPIS_LAZULI, REDSTONE, PLATINUM_ORE, TITANIUM_ORE, COBALT_ORE, URANIUM_ORE, MITHRIL_ORE, HEALING_HERB, LESSER_HEALING_HERB, MANA_HERB, ANTIDOTE_HERB, VITALITY_HERB, SPIRIT_GRASS, MOONSHADE_HERB, SUNROOT_HERB, SILVERLEAF_HERB, WINDWHISPER_GRASS, BLOODROOT, FROSTBLOOM, EMBERLEAF, DREAMERS_SAGE, GOLDEN_GINSENG, MOONLIGHT_BLOSSOM, SACRED_LOTUS, MANDRAKE_ROOT, WORLDTREE_LEAF, BOSS_TROPHY, CATEGORY_RESOURCE, CATEGORY_POTION, CATEGORY_TROPHY, CATEGORY_EQUIPMENT
+- Rust functions: resource, newResource
+- TS constants: COPPER_ORE, IRON_ORE, TIN_ORE, SILVER_ORE, GOLD_ORE, LAPIS_LAZULI, PLATINUM_ORE, TITANIUM_ORE, COBALT_ORE, URANIUM_ORE, MITHRIL_ORE, HEALING_HERB, LESSER_HEALING_HERB, MANA_HERB, ANTIDOTE_HERB, VITALITY_HERB, SPIRIT_GRASS, MOONSHADE_HERB, SUNROOT_HERB, SILVERLEAF_HERB, WINDWHISPER_GRASS, GOLDEN_GINSENG, MOONLIGHT_BLOSSOM, SACRED_LOTUS, MANDRAKE_ROOT, WORLDTREE_LEAF, CATEGORY_RESOURCE, CATEGORY_POTION, CATEGORY_TROPHY, CATEGORY_EQUIPMENT
 - Rust constants: STONE, COPPER_ORE, IRON_ORE, TIN_ORE, SILVER_ORE, GOLD_ORE, QUARTZ, DIAMOND, EMERALD, RUBY, SAPPHIRE, LAPIS_LAZULI, REDSTONE, PLATINUM_ORE, TITANIUM_ORE, COBALT_ORE, URANIUM_ORE, MITHRIL_ORE, HEALING_HERB, LESSER_HEALING_HERB, MANA_HERB, ANTIDOTE_HERB, VITALITY_HERB, SPIRIT_GRASS, MOONSHADE_HERB, SUNROOT_HERB, SILVERLEAF_HERB, WINDWHISPER_GRASS, BLOODROOT, FROSTBLOOM, EMBERLEAF, DREAMERS_SAGE, GOLDEN_GINSENG, MOONLIGHT_BLOSSOM, SACRED_LOTUS, MANDRAKE_ROOT, WORLDTREE_LEAF, BOSS_TROPHY, CATEGORY_RESOURCE, CATEGORY_POTION, CATEGORY_TROPHY, CATEGORY_EQUIPMENT, HP_POTIONS, MANA_POTIONS
 - TS types: ResourceDef
 - Rust types: ResourceDef
@@ -219,36 +172,29 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - TS types: LogType
 
 ### core/MinionCatalog.kt
-- TS functions: blurb
 - Rust functions: blurb
-- TS constants: TYPES
-- Rust constants: TYPES
-- TS types: MinionCatalog
 
 ### core/NumberFormatter.kt
-- TS functions: cacheStats, percent
+- TS functions: cacheStats
 - Rust functions: short, cacheStats, clearCache, percent
 - TS constants: CONFIG_VERSION
 - Rust constants: CACHE_CAPACITY, CONFIG_VERSION, NOT_AVAILABLE
-- TS types: NumberFormatter
 - Rust types: NumberFormatter
 
 ### core/PaletteMath.kt
-- TS functions: hslToArgb, relativeLuminance, linear, contrastRatio, saturationOf, boostedSaturation, expand
+- TS functions: linear, saturationOf, expand
 - Rust functions: hslToArgb, relativeLuminance, linear, contrastRatio, saturationOf, boostedSaturation, expand
-- TS constants: TEXT_CONTRAST, UI_CONTRAST
+- TS constants: TEXT_CONTRAST
 - Rust constants: TEXT_CONTRAST, UI_CONTRAST
-- TS types: PaletteMath
 - Rust types: PaletteMath
 
 ### core/QuestCatalog.kt
-- TS functions: msUntilReset, periodLabel
+- TS functions: msUntilReset
 - Rust functions: byId, forPeriod, periodKey, msUntilReset, periodLabel
 - TS types: QuestMetric
 - Rust types: QuestPeriod
 
 ### core/SaturatingMath.kt
-- TS functions: addNonNegative, addNonNegativeInt, multiply
 - Rust functions: add, addNonNegative, addNonNegativeInt, multiply
 
 ### core/SlayerMath.kt
@@ -256,9 +202,7 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - Rust constants: KILL_COUNTS
 
 ### core/StableNumberText.kt
-- TS functions: invalidate
 - Rust functions: invalidate
-- TS types: StableNumberText
 - Rust types: StableNumberText
 
 ### core/StageHierarchy.kt
@@ -266,15 +210,13 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - Rust types: StagePosition
 
 ### core/Telemetry.kt
-- TS types: Telemetry
 - Rust types: Telemetry
 
 ### core/TierConfig.kt
-- TS functions: colorOf, rgbOf, colorAt, compareRanks, isHigher, of, bracketOf, familyOf, colorForOrdinal
+- TS functions: rgbOf, compareRanks, isHigher, of
 - Rust functions: colorOf, rgbOf, colorAt, compareRanks, isHigher, bracketOf, familyOf, colorForOrdinal
-- TS constants: UNKNOWN_COLOR, MIN_CONTRAST_SURFACE_ARGB, BRACKETS, UNKNOWN_DISPLAY_NAME
 - Rust constants: UNKNOWN_COLOR, MIN_CONTRAST_SURFACE_ARGB, BRACKETS, UNKNOWN_DISPLAY_NAME
-- TS types: TierInfo, TierBracket
+- TS types: TierInfo
 - Rust types: TierBracket
 
 ### core/TrainingCaps.kt
@@ -287,18 +229,12 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - Rust constants: BASIC_STAT_NAMES
 
 ### core/UpgradeCosts.kt
-- TS functions: nextRank
 - Rust functions: nextRank, smite
-- TS constants: COST_MULTIPLIER
-- TS types: UpgradeCosts
 - Rust types: UpgradeCosts
 
 ### core/WeaponAmmo.kt
-- TS functions: isSRankOrHigher, hasUnlimitedAmmo, magazineCapacity
 - Rust functions: isSRankOrHigher, hasUnlimitedAmmo, magazineCapacity
-- TS constants: S_RANK_MIN_ORDINAL, RIFLE_RELOAD_SECONDS
 - Rust constants: S_RANK_MIN_ORDINAL, RIFLE_RELOAD_SECONDS
-- TS types: WeaponAmmo
 - Rust types: WeaponAmmo
 
 ### core/XpCurves.kt
@@ -309,15 +245,15 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - Rust functions: scanIds
 
 ### data/SaveRepository.kt
-- TS functions: load, clearPrevious, exists, delete, decode, encode
+- TS functions: load, clearPrevious, decode
 - Rust functions: save, exportText, clearPrevious, exists, delete, decode, encode
 - Rust constants: PREV, QUARANTINE
 - TS types: SaveResult, FileSaveRepository
 - Rust types: SaveResult, Saved, Failed, Recovered
 
 ### data/SaveStore.kt
-- TS functions: read, write, exists, delete
-- Rust functions: read, write, exists, delete
+- TS functions: read, write
+- Rust functions: write, exists, delete
 - TS types: SaveStore, NoOpSaveStore, FileSaveStore
 - Rust types: SaveStore, NoOpSaveStore, FileSaveStore
 
@@ -342,32 +278,22 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - TS functions: advanceStage, grantFaith, grantEssenceXp, grantSlayerProgress
 
 ### engine/DevTools.kt
-- Rust functions: setSpeed, addCurrency, unlockAll, jumpToFloor, jumpToStage, resetCooldowns, fullHeal, grantMaxTierGear, grantGearSet, grantMaxArmyAndBeasts, clearUnequippedInventory, maxAllCurrencies, grantResourceStockpile, grantPotionStockpile, grantRandomEpicGear, sellAllJunk, levelHero, maxAllClassLevels, maxSmite, maxTrainingNodes, resetTrainingNodes, resetTalents, fillAllPlots, fillAllVeins, autoQueueAll, grantMinions, levelMinionsToMax, clearArmy, clearBeasts, grantFiveStarBeasts, spawnCustomBeast, maxAllBeasts, spawnCustomMinion, generateCustomEquipment, runScenario, completeAllAchievements, claimAllAchievements, setCurrency, runCommand, num, fill
-- Rust types: DevTools
-
-### engine/DevToolsGear.kt
-- Rust functions: devId, grantMaxTierGear, grantGearSet, grantMaxArmyAndBeasts, clearUnequippedInventory, grantResourceStockpile, grantPotionStockpile, grantRandomEpicGear, sellAllJunk
-- Rust types: DevToolsGear
+- Rust functions: jumpToFloor, autoQueueAll, maxAllBeasts, spawnCustomMinion, generateCustomEquipment, completeAllAchievements, claimAllAchievements, num
 
 ### engine/DevToolsProgression.kt
-- Rust functions: unlockAll, maxed, levelHero, maxAllClassLevels, maxSmite, maxTrainingNodes, resetTrainingNodes
-- Rust types: DevToolsProgression
+- Rust functions: maxed
 
 ### engine/Frame.kt
-- TS functions: invalidateDerived, view, commit
-- TS types: Frame
+- TS functions: invalidateDerived, commit
 
 ### engine/GameEngine.kt
-- TS functions: reanchor, simulateOfflineRecon, navStage, setStage, spawnMonster
 - Rust functions: nowWallMs, restore, consumeEightHourIdleAlert, snapshotForSave, reanchor, simulateOfflineRecon, updateSlayerAutomation, claimQuest, claimAllQuests, questCounters, ensureSlayerTasks, navStage, setStage, spawnMonster
-- TS constants: POWER_PROFILES
 - Rust constants: DEV_MAX_SKILL_LEVEL, POWER_PROFILES
 
 ### engine/GameEngineDev.kt
-- Rust functions: setGameSpeed, devAddCurrency, devMaxCurrency, devUnlockAll, devHardReset, devJumpToFloor, devResetCooldowns, devFullHeal, devGrantMaxTierGear, devGrantMaxArmyAndBeasts, devClearUnequippedInventory, devFastForward, devInstantKill, devToggleGodMode, devToggleOneShot, devToggleInfiniteMana, devRespawnNow, devSpawnFreshMonster, devMaxAllCurrencies, devGrantResourceStockpile, devGrantPotionStockpile, devGrantStarterGearSet, devGrantRandomEpicGear, devSellAllJunk, devLevelHero, devMaxAllClassLevels, devMaxSmite, devMaxTrainingNodes, devResetTrainingNodes, devResetTalents, devFillAllPlots, devFillAllVeins, devAutoQueueAll, devGrantMinions, devLevelMinionsToMax, devClearArmy, devClearBeasts, devGrantFiveStarBeasts, devCompleteSlayerTask, devSpawnCustomBeast, devMaxAllBeasts, devSpawnCustomMinion, devGenerateCustomEquipment, devRunScenario, devCompleteAllAchievements, devClaimAllAchievements, devSetSlayerLevel, devCompleteAllSlayerTasks, devCompleteAllQuests, fill, devResetQuestBoard, devSetCurrency, devSetHeroLevel, devRunCommand
+- Rust functions: setGameSpeed, devAddCurrency, devMaxCurrency, devUnlockAll, devHardReset, devJumpToFloor, devResetCooldowns, devFullHeal, devGrantMaxTierGear, devGrantMaxArmyAndBeasts, devClearUnequippedInventory, devFastForward, devInstantKill, devToggleGodMode, devToggleOneShot, devToggleInfiniteMana, devRespawnNow, devSpawnFreshMonster, devMaxAllCurrencies, devGrantResourceStockpile, devGrantPotionStockpile, devGrantStarterGearSet, devGrantRandomEpicGear, devSellAllJunk, devLevelHero, devMaxAllClassLevels, devMaxSmite, devMaxTrainingNodes, devResetTrainingNodes, devResetTalents, devFillAllPlots, devFillAllVeins, devAutoQueueAll, devGrantMinions, devLevelMinionsToMax, devClearArmy, devClearBeasts, devGrantFiveStarBeasts
 
 ### engine/GameEngineSettings.kt
-- TS functions: updateAutomation
 - Rust functions: updateAutomation, applyNotation
 
 ### engine/InventoryOps.kt
@@ -386,7 +312,7 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 
 ### engine/OfflineEngine.kt
 - TS functions: trustedAwayMs
-- Rust functions: trustedAwayMs, addBuckets
+- Rust functions: trustedAwayMs
 
 ### engine/PotionSystem.kt
 - TS functions: apply
@@ -395,7 +321,6 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - Rust functions: nextTrainingCost
 
 ### engine/ProgressOps.kt
-- TS functions: safeAddNonNegative
 - TS types: ProgressOps
 - Rust types: ProgressOps
 
@@ -408,11 +333,10 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - Rust functions: buildBoostedSandbox
 
 ### engine/SlayerAutomationController.kt
-- TS functions: reset
 - TS types: SlayerAutomationController
 
 ### engine/SlayerSystem.kt
-- TS functions: reroll, completeWithDiamonds, ensure
+- TS functions: completeWithDiamonds, ensure
 - Rust functions: ensure
 
 ### engine/SmeltingSystem.kt
@@ -423,7 +347,6 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 
 ### engine/TalentSystem.kt
 - TS functions: apply
-- TS types: Effect
 - Rust types: Effect
 
 ### MainActivity.kt
@@ -433,28 +356,26 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - Rust types: MainActivity
 
 ### model/CombatState.kt
-- TS constants: DEFAULT_REROLL_CHARGES, MAX_REROLL_CHARGES, REROLL_PITY
+- TS constants: DEFAULT_REROLL_CHARGES
 - Rust constants: DEFAULT_REROLL_CHARGES
 
 ### model/ProgressionState.kt
-- TS functions: clipPlayerName
 - Rust functions: clipPlayerName
-- TS constants: MAX_PLAYER_NAME_LENGTH, DEFAULT_PLAYER_NAME
+- TS constants: DEFAULT_PLAYER_NAME
 - Rust constants: MAX_PLAYER_NAME_LENGTH, DEFAULT_PLAYER_NAME
 
 ### model/SandboxStart.kt
-- TS types: SandboxStart
 - Rust types: SandboxStart
 
 ### model/SlayerAutomation.kt
-- TS functions: unlockedRank, targetForSlot, hasTarget, nextAction, status
+- TS functions: nextAction
 - Rust functions: slotPlans
-- TS constants: SLOT_INHERIT, MIN_INTERVAL_MS, MAX_INTERVAL_MS, DEFAULT_INTERVAL_MS
-- TS types: SlayerAutomationStrategy, SlayerAutomationStatus, SlayerSlotPlan, SlayerAutomationAction, CompleteWithDiamonds, QuickHuntSatisfied
+- TS constants: MIN_INTERVAL_MS, MAX_INTERVAL_MS, DEFAULT_INTERVAL_MS
+- TS types: CompleteWithDiamonds, QuickHuntSatisfied
 - Rust types: SlayerAutomationStrategy, SlayerSlotPlan
 
 ### runtime/ActiveProfileStore.kt
-- TS functions: isSandbox, setSandbox
+- TS functions: setSandbox
 - Rust functions: isSandbox, setSandbox
 - TS constants: PREFS_NAME, KEY_SANDBOX
 - Rust constants: PREFS_NAME, KEY_SANDBOX
@@ -462,7 +383,6 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - Rust types: ActiveProfileStore
 
 ### runtime/AndroidClock.kt
-- TS functions: wallMs, elapsedMs
 - Rust functions: wallMs, elapsedMs
 - TS types: AndroidClock
 - Rust types: AndroidClock
@@ -500,46 +420,45 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - Rust types: TrueIdleApplication
 
 ### viewmodel/GameViewModel.kt
-- TS functions: activeRepo, onForeground, onBackground, runLoop, requestSave, retryLoad, discardCorruptSave, mutate, navStage, setStage, startSmeltingOre, completeBootSequence, setMasterVolume, setSfxVolume, toggleCelebrationSounds, toggleScreenShake, toggleParticleEffects, toggleScanlineEffects, setAnimationSpeed, toggleBatterySaver, toggleBatterySaverAuto, setBatterySaverThreshold, setAutosaveInterval, toggleSlayerAutoReroll, toggleSlayerAllowGold, toggleSlayerAutoCompleteDiamonds, setSlayerGlobalTarget, setAllSlayerTargets, setSlayerGoldReserve, setSlayerGoldBudgetPerAction, setSlayerDiamondReserve, setSlayerDiamondBudgetPerContract, setSlayerDiamondSessionBudget, setSlayerAutomationInterval, onCleared, setLogFilter, buildTelemetryReport
+- TS functions: activeRepo, onForeground, onBackground, runLoop, requestSave, retryLoad, discardCorruptSave, mutate, startSmeltingOre, completeBootSequence, setMasterVolume, setSfxVolume, toggleCelebrationSounds, toggleScreenShake, toggleParticleEffects, toggleScanlineEffects, setAnimationSpeed, toggleBatterySaver, toggleBatterySaverAuto, setBatterySaverThreshold, setAutosaveInterval, toggleSlayerAutoReroll, toggleSlayerAllowGold, toggleSlayerAutoCompleteDiamonds, setAllSlayerTargets, setSlayerGoldReserve, setSlayerGoldBudgetPerAction, setSlayerDiamondReserve, setSlayerDiamondBudgetPerContract, setSlayerDiamondSessionBudget, setSlayerAutomationInterval, onCleared, setLogFilter, buildTelemetryReport
 - Rust functions: activeRepo, onForeground, onBackground, runLoop, requestSave, retryLoad, discardCorruptSave, mutate, navStage, setStage, selectActiveWeapon, startSmeltingOre, completeBootSequence, setMasterVolume, setSfxVolume, toggleCelebrationSounds, toggleScreenShake, toggleParticleEffects, toggleScanlineEffects, setAnimationSpeed, toggleBatterySaver, toggleBatterySaverAuto, setBatterySaverThreshold, setAutosaveInterval, toggleSlayerAutoReroll, toggleSlayerAllowGold, toggleSlayerAutoCompleteDiamonds, setSlayerGlobalTarget, setAllSlayerTargets, setSlayerGoldReserve, setSlayerGoldBudgetPerAction, setSlayerDiamondReserve, setSlayerDiamondBudgetPerContract, setSlayerDiamondSessionBudget, setSlayerAutomationInterval, claimQuest, claimAllQuests, onCleared, setLogFilter, exportSave, importSave, buildTelemetryReport
-- TS constants: STEP_MS, MAX_STEPS, TICK_MS, BACKGROUND_GAP_MS, AUTOSAVE_MS, SAVE_DEBOUNCE_MS, UI_EMIT_MS
+- TS constants: TICK_MS, BACKGROUND_GAP_MS, AUTOSAVE_MS, SAVE_DEBOUNCE_MS, UI_EMIT_MS
 - Rust constants: STEP_MS, MAX_STEPS, TICK_MS, BACKGROUND_GAP_MS, AUTOSAVE_MS, SAVE_DEBOUNCE_MS, UI_EMIT_MS
-- TS types: GameViewModel
 - Rust types: GameViewModel
 
 ### viewmodel/GameViewModelDev.kt
 - TS functions: devSetCurrencyExact, devApplyPowerProfile, devCycleNotation
-- Rust functions: setGameSpeed, devAddCurrency, devMaxCurrency, devUnlockAll, devHardReset, devJumpToFloor, devResetCooldowns, devFullHeal, devGrantMaxTierGear, devGrantMaxArmyAndBeasts, devClearUnequippedInventory, devMaxAllCurrencies, devFastForward, devInstantKill, devRespawnNow, devSpawnFreshMonster, devGrantResourceStockpile, devGrantPotionStockpile, devGrantStarterGearSet, devGrantRandomEpicGear, devSellAllJunk, devLevelHero, devMaxAllClassLevels, devMaxSmite, devMaxTrainingNodes, devResetTrainingNodes, devResetTalents, devFillAllPlots, devFillAllVeins, devAutoQueueAll, devGrantMinions, devLevelMinionsToMax, devClearArmy, devClearBeasts, devGrantFiveStarBeasts, devCompleteSlayerTask, devToggleGodMode, devToggleOneShot, devToggleInfiniteMana, devSpawnCustomBeast, devMaxAllBeasts, devSpawnCustomMinion, devGenerateCustomEquipment, devRunScenario, devCompleteAllAchievements, devClaimAllAchievements, devSetSlayerLevel, devCompleteAllSlayerTasks, devCompleteAllQuests, devResetQuestBoard, devSetCurrencyExact, devSetHeroLevel, devRunCommand, devApplyPowerProfile, devCycleNotation
+- Rust functions: setGameSpeed, devAddCurrency, devMaxCurrency, devUnlockAll, devHardReset, devJumpToFloor, devResetCooldowns, devFullHeal, devGrantMaxTierGear, devGrantMaxArmyAndBeasts, devClearUnequippedInventory, devMaxAllCurrencies, devFastForward, devInstantKill, devRespawnNow, devSpawnFreshMonster, devGrantResourceStockpile, devGrantPotionStockpile, devGrantStarterGearSet, devGrantRandomEpicGear, devSellAllJunk, devLevelHero, devMaxAllClassLevels, devMaxSmite, devMaxTrainingNodes, devResetTrainingNodes, devResetTalents, devFillAllPlots, devFillAllVeins, devAutoQueueAll, devGrantMinions, devLevelMinionsToMax, devClearArmy, devClearBeasts, devGrantFiveStarBeasts, devToggleGodMode, devToggleOneShot, devToggleInfiniteMana, devSetCurrencyExact, devApplyPowerProfile, devCycleNotation
 
 ### viewmodel/SandboxSwitch.kt
-- TS functions: loadBootState, deleteSandboxSave, copyNormalSaveIntoSandbox, formatSandboxSummary, persist, enterSandbox, exitSandbox
+- TS functions: loadBootState, persist
 - Rust functions: loadBootState, saveNow, deleteSandboxSave, copyNormalSaveIntoSandbox, formatSandboxSummary, persist, enterSandbox, exitSandbox
 
 ## ui/ (Kotlin UI is not ported file-by-file)
-- ui/assets/BarVisuals.kt: TS missing functions 2/2, types 1/1
-- ui/assets/EquipmentVisuals.kt: TS missing functions 7/7, types 2/2
-- ui/assets/HerbVisuals.kt: TS missing functions 4/4, types 1/1
-- ui/assets/OreVisuals.kt: TS missing functions 2/2, types 1/1
-- ui/assets/PotionVisuals.kt: TS missing functions 4/4, types 1/1
-- ui/assets/SkillVisuals.kt: TS missing functions 4/4, types 1/1
-- ui/audio/AudioEngine.kt: TS missing functions 8/9, types 1/1
-- ui/audio/SoundEffect.kt: TS missing functions 2/2, types 1/1
-- ui/audio/SoundSynth.kt: TS missing functions 1/1, types 1/1
-- ui/audio/SynthArsenal.kt: TS missing functions 0/1, types 1/1
-- ui/audio/SynthCombat.kt: TS missing functions 0/1, types 1/1
-- ui/audio/SynthCore.kt: TS missing functions 2/2, types 1/1
-- ui/audio/SynthCraft.kt: TS missing functions 0/1, types 1/1
-- ui/audio/SynthShell.kt: TS missing functions 0/1, types 1/1
-- ui/audio/SynthSkills.kt: TS missing functions 0/1, types 1/1
-- ui/audio/SynthVoices.kt: TS missing functions 5/5, types 1/1
+- ui/assets/BarVisuals.kt: TS missing functions 2/2, types 0/1
+- ui/assets/EquipmentVisuals.kt: TS missing functions 5/7, types 0/2
+- ui/assets/HerbVisuals.kt: TS missing functions 3/4, types 0/1
+- ui/assets/OreVisuals.kt: TS missing functions 2/2, types 0/1
+- ui/assets/PotionVisuals.kt: TS missing functions 4/4, types 0/1
+- ui/assets/SkillVisuals.kt: TS missing functions 4/4, types 0/1
+- ui/audio/AudioEngine.kt: TS missing functions 7/9, types 0/1
+- ui/audio/SoundEffect.kt: TS missing functions 2/2, types 0/1
+- ui/audio/SoundSynth.kt: TS missing functions 1/1, types 0/1
+- ui/audio/SynthArsenal.kt: TS missing functions 0/1, types 0/1
+- ui/audio/SynthCombat.kt: TS missing functions 0/1, types 0/1
+- ui/audio/SynthCore.kt: TS missing functions 0/2, types 1/1
+- ui/audio/SynthCraft.kt: TS missing functions 0/1, types 0/1
+- ui/audio/SynthShell.kt: TS missing functions 0/1, types 0/1
+- ui/audio/SynthSkills.kt: TS missing functions 0/1, types 0/1
+- ui/audio/SynthVoices.kt: TS missing functions 0/5, types 0/1
 - ui/audio/TabSoundContext.kt: TS missing functions 0/0, types 0/0
 - ui/components/BulkSelector.kt: TS missing functions 2/2, types 0/0
 - ui/components/ClashBanner.kt: TS missing functions 1/1, types 0/0
-- ui/components/CombatGauge.kt: TS missing functions 7/7, types 2/2
+- ui/components/CombatGauge.kt: TS missing functions 3/7, types 0/2
 - ui/components/CombatTelemetryCard.kt: TS missing functions 1/1, types 0/0
 - ui/components/CraftCelebrationDialog.kt: TS missing functions 1/1, types 0/0
 - ui/components/DevPanel.kt: TS missing functions 1/1, types 0/0
-- ui/components/DevPanelChrome.kt: TS missing functions 8/8, types 0/0
+- ui/components/DevPanelChrome.kt: TS missing functions 6/8, types 0/0
 - ui/components/DevPanelOverviewTabs.kt: TS missing functions 2/2, types 0/0
 - ui/components/DevPanelQuestTabs.kt: TS missing functions 2/2, types 0/0
 - ui/components/DevPanelRosterTabs.kt: TS missing functions 3/3, types 0/0
@@ -549,29 +468,29 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - ui/components/OfflineLootDialog.kt: TS missing functions 1/1, types 0/0
 - ui/components/ProgressionBanner.kt: TS missing functions 2/2, types 0/0
 - ui/components/RosterRow.kt: TS missing functions 1/1, types 0/0
-- ui/components/SciFiControls.kt: TS missing functions 3/3, types 0/0
+- ui/components/SciFiControls.kt: TS missing functions 2/3, types 0/0
 - ui/components/SciFiGauge.kt: TS missing functions 1/1, types 0/0
-- ui/components/SciFiIcons.kt: TS missing functions 2/2, types 2/2
-- ui/components/SciFiPanel.kt: TS missing functions 1/1, types 0/0
+- ui/components/SciFiIcons.kt: TS missing functions 0/2, types 0/2
+- ui/components/SciFiPanel.kt: TS missing functions 0/1, types 0/0
 - ui/components/SciFiUpgradeCard.kt: TS missing functions 1/1, types 0/0
 - ui/components/SectionCalendarCards.kt: TS missing functions 4/4, types 0/0
-- ui/components/SectionChrome.kt: TS missing functions 5/5, types 1/1
+- ui/components/SectionChrome.kt: TS missing functions 4/5, types 1/1
 - ui/components/SectionTacticalCards.kt: TS missing functions 4/4, types 0/0
-- ui/components/SegmentedTabs.kt: TS missing functions 1/1, types 1/1
+- ui/components/SegmentedTabs.kt: TS missing functions 1/1, types 0/1
 - ui/components/SplashChrome.kt: TS missing functions 4/4, types 0/0
-- ui/components/SplashDioramaFx.kt: TS missing functions 5/5, types 4/4
-- ui/components/StableNumber.kt: TS missing functions 1/1, types 0/0
+- ui/components/SplashDioramaFx.kt: TS missing functions 1/5, types 0/4
+- ui/components/StableNumber.kt: TS missing functions 0/1, types 0/0
 - ui/components/SupportModule.kt: TS missing functions 1/1, types 3/3
 - ui/components/TierStars.kt: TS missing functions 1/1, types 0/0
 - ui/components/XpProgressBar.kt: TS missing functions 1/1, types 0/0
-- ui/motion/AmbientMotion.kt: TS missing functions 6/7, types 3/3
-- ui/motion/CyberFxEngine.kt: TS missing functions 13/13, types 2/2
-- ui/motion/CyberModifiers.kt: TS missing functions 8/8, types 0/0
-- ui/motion/MotionEnvironment.kt: TS missing functions 2/2, types 0/0
+- ui/motion/AmbientMotion.kt: TS missing functions 3/7, types 0/3
+- ui/motion/CyberFxEngine.kt: TS missing functions 12/13, types 0/2
+- ui/motion/CyberModifiers.kt: TS missing functions 7/8, types 0/0
+- ui/motion/MotionEnvironment.kt: TS missing functions 1/2, types 0/0
 - ui/motion/TapHaptics.kt: TS missing functions 2/2, types 0/0
-- ui/power/BatteryStatus.kt: TS missing functions 1/1, types 1/1
+- ui/power/BatteryStatus.kt: TS missing functions 1/1, types 0/1
 - ui/screens/AlchemyScreen.kt: TS missing functions 1/1, types 0/0
-- ui/screens/arsenal/ArsenalCompare.kt: TS missing functions 8/8, types 3/3
+- ui/screens/arsenal/ArsenalCompare.kt: TS missing functions 4/8, types 0/3
 - ui/screens/arsenal/ArsenalEquippedDetails.kt: TS missing functions 3/3, types 1/1
 - ui/screens/arsenal/ArsenalFocusCard.kt: TS missing functions 1/1, types 0/0
 - ui/screens/arsenal/ArsenalGear.kt: TS missing functions 3/3, types 0/0
@@ -583,21 +502,21 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - ui/screens/arsenal/ArsenalRigParts.kt: TS missing functions 3/3, types 0/0
 - ui/screens/arsenal/ArsenalStackInspectors.kt: TS missing functions 2/2, types 0/0
 - ui/screens/arsenal/ArsenalToolbar.kt: TS missing functions 6/6, types 0/0
-- ui/screens/arsenal/ArsenalView.kt: TS missing functions 8/9, types 3/3
+- ui/screens/arsenal/ArsenalView.kt: TS missing functions 2/9, types 2/3
 - ui/screens/arsenal/ArsenalVitalsHeader.kt: TS missing functions 1/1, types 0/0
 - ui/screens/arsenal/ArsenalWornCards.kt: TS missing functions 2/2, types 0/0
-- ui/screens/BeastSortHelper.kt: TS missing functions 1/1, types 2/2
-- ui/screens/BootLoginScreen.kt: TS missing functions 1/1, types 1/1
+- ui/screens/BeastSortHelper.kt: TS missing functions 0/1, types 0/2
+- ui/screens/BootLoginScreen.kt: TS missing functions 1/1, types 0/1
 - ui/screens/BootOverlays.kt: TS missing functions 6/6, types 0/0
 - ui/screens/ClassOverviewPage.kt: TS missing functions 2/2, types 0/0
-- ui/screens/ClassScreen.kt: TS missing functions 2/2, types 1/1
+- ui/screens/ClassScreen.kt: TS missing functions 2/2, types 0/1
 - ui/screens/combat/CombatEquipment.kt: TS missing functions 2/2, types 0/0
 - ui/screens/combat/CombatHudSections.kt: TS missing functions 4/4, types 1/1
 - ui/screens/combat/CombatPotions.kt: TS missing functions 1/2, types 0/0
 - ui/screens/combat/CombatStageActions.kt: TS missing functions 2/2, types 0/0
-- ui/screens/combat/CombatStageNavigation.kt: TS missing functions 4/4, types 0/0
+- ui/screens/combat/CombatStageNavigation.kt: TS missing functions 3/4, types 0/0
 - ui/screens/combat/CombatStageReadouts.kt: TS missing functions 2/2, types 0/0
-- ui/screens/combat/CombatTalentDeck.kt: TS missing functions 4/4, types 1/1
+- ui/screens/combat/CombatTalentDeck.kt: TS missing functions 1/4, types 0/1
 - ui/screens/combat/CombatTalentSlot.kt: TS missing functions 1/1, types 0/0
 - ui/screens/CombatScreen.kt: TS missing functions 1/1, types 0/0
 - ui/screens/forge/ForgeBracketSelector.kt: TS missing functions 1/1, types 0/0
@@ -605,9 +524,9 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - ui/screens/forge/ForgeEquipmentComponents.kt: TS missing functions 2/2, types 0/0
 - ui/screens/forge/ForgeSectionControls.kt: TS missing functions 5/5, types 0/0
 - ui/screens/forge/ForgeSmithingSection.kt: TS missing functions 1/1, types 0/0
-- ui/screens/forge/MergingSection.kt: TS missing functions 1/1, types 0/0
-- ui/screens/forge/SmeltingSection.kt: TS missing functions 1/1, types 0/0
-- ui/screens/ForgeScreen.kt: TS missing functions 1/2, types 2/2
+- ui/screens/forge/MergingSection.kt: TS missing functions 0/1, types 0/0
+- ui/screens/forge/SmeltingSection.kt: TS missing functions 0/1, types 0/0
+- ui/screens/ForgeScreen.kt: TS missing functions 1/2, types 0/2
 - ui/screens/genesis/GenesisBeasts.kt: TS missing functions 1/1, types 0/0
 - ui/screens/genesis/GenesisNecromancy.kt: TS missing functions 1/1, types 0/0
 - ui/screens/genesis/GenesisUpgrades.kt: TS missing functions 1/1, types 0/0
@@ -615,25 +534,25 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - ui/screens/harvest/HarvestFarmingSection.kt: TS missing functions 1/1, types 0/0
 - ui/screens/harvest/HarvestMiningSection.kt: TS missing functions 1/1, types 0/0
 - ui/screens/harvest/HarvestUpgradeCard.kt: TS missing functions 1/1, types 0/0
-- ui/screens/HarvestScreen.kt: TS missing functions 1/1, types 1/1
+- ui/screens/HarvestScreen.kt: TS missing functions 1/1, types 0/1
 - ui/screens/InventoryScreen.kt: TS missing functions 1/1, types 0/0
 - ui/screens/InventorySort.kt: TS missing functions 5/5, types 3/3
 - ui/screens/LaunchLoadingScreen.kt: TS missing functions 2/2, types 0/0
-- ui/screens/settings/SaveTransfer.kt: TS missing functions 7/7, types 1/1
+- ui/screens/settings/SaveTransfer.kt: TS missing functions 4/7, types 0/1
 - ui/screens/settings/SettingsAchievementsSection.kt: TS missing functions 1/1, types 0/0
 - ui/screens/settings/SettingsChrome.kt: TS missing functions 2/2, types 0/0
-- ui/screens/settings/SettingsConsole.kt: TS missing functions 7/7, types 1/1
+- ui/screens/settings/SettingsConsole.kt: TS missing functions 7/7, types 0/1
 - ui/screens/settings/SettingsControlsSection.kt: TS missing functions 3/3, types 0/0
 - ui/screens/settings/SettingsDailyComponents.kt: TS missing functions 7/7, types 1/1
 - ui/screens/settings/SettingsDailySection.kt: TS missing functions 1/1, types 0/0
-- ui/screens/settings/SettingsPlaystyleHub.kt: TS missing functions 3/3, types 1/1
+- ui/screens/settings/SettingsPlaystyleHub.kt: TS missing functions 2/3, types 0/1
 - ui/screens/settings/SettingsQuestsSection.kt: TS missing functions 1/1, types 0/0
 - ui/screens/settings/SettingsSandboxModule.kt: TS missing functions 1/1, types 0/0
-- ui/screens/settings/SettingsShared.kt: TS missing functions 10/10, types 2/2
+- ui/screens/settings/SettingsShared.kt: TS missing functions 10/10, types 1/2
 - ui/screens/settings/SettingsSystemTab.kt: TS missing functions 1/1, types 0/0
 - ui/screens/settings/SettingsThemeSection.kt: TS missing functions 1/1, types 0/0
 - ui/screens/SettingsScreen.kt: TS missing functions 1/1, types 0/0
-- ui/screens/slayer/SlayerAutomationControls.kt: TS missing functions 11/11, types 0/0
+- ui/screens/slayer/SlayerAutomationControls.kt: TS missing functions 6/11, types 0/0
 - ui/screens/slayer/SlayerAutomationSection.kt: TS missing functions 1/1, types 0/0
 - ui/screens/slayer/SlayerSpendingSection.kt: TS missing functions 1/1, types 0/0
 - ui/screens/slayer/SlayerTaskCard.kt: TS missing functions 1/1, types 0/0
@@ -644,7 +563,7 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - ui/screens/stats/StatsGearTotals.kt: TS missing functions 0/0, types 1/1
 - ui/screens/stats/StatsStatSection.kt: TS missing functions 1/1, types 0/0
 - ui/screens/StatsScreen.kt: TS missing functions 1/1, types 1/1
-- ui/screens/TalentDial.kt: TS missing functions 1/1, types 0/0
+- ui/screens/TalentDial.kt: TS missing functions 0/1, types 0/0
 - ui/screens/TalentScreen.kt: TS missing functions 1/1, types 0/0
 - ui/screens/training/TrainingNodeRow.kt: TS missing functions 1/1, types 0/0
 - ui/screens/training/TrainingPurchase.kt: TS missing functions 2/2, types 0/0
@@ -654,37 +573,37 @@ Totals excluding ui/: functions missing in TS 243, in Rust 424; constants missin
 - ui/stage/BattleStageCombatSteps.kt: TS missing functions 4/4, types 0/0
 - ui/stage/BattleStageControlBars.kt: TS missing functions 2/2, types 0/0
 - ui/stage/BattleStageEngine.kt: TS missing functions 3/3, types 1/1
-- ui/stage/BattleStageFrame.kt: TS missing functions 1/1, types 0/0
+- ui/stage/BattleStageFrame.kt: TS missing functions 0/1, types 0/0
 - ui/stage/BattleStageFxSteps.kt: TS missing functions 17/17, types 0/0
 - ui/stage/BattleStageHudOverlays.kt: TS missing functions 1/1, types 0/0
-- ui/stage/BattleStageMotionState.kt: TS missing functions 0/0, types 1/1
+- ui/stage/BattleStageMotionState.kt: TS missing functions 0/0, types 0/1
 - ui/stage/BattleStageMotionSteps.kt: TS missing functions 3/3, types 0/0
 - ui/stage/BattleStageTalentBars.kt: TS missing functions 1/1, types 0/0
 - ui/stage/BattleStageViewport.kt: TS missing functions 1/1, types 0/0
-- ui/stage/CyberSectorBiome.kt: TS missing functions 1/1, types 3/3
-- ui/stage/HeroFedSheetLoader.kt: TS missing functions 8/8, types 2/2
-- ui/stage/HeroModularAtlases.kt: TS missing functions 1/1, types 2/2
-- ui/stage/HeroPaperDollRenderer.kt: TS missing functions 19/20, types 3/3
-- ui/stage/SpriteClip.kt: TS missing functions 2/2, types 3/3
-- ui/stage/StageActorRenderer.kt: TS missing functions 1/1, types 0/0
-- ui/stage/StageBackdropRenderer.kt: TS missing functions 1/1, types 0/0
-- ui/stage/StageFxRenderer.kt: TS missing functions 1/1, types 0/0
-- ui/stage/StageHaptics.kt: TS missing functions 3/3, types 1/1
-- ui/stage/StageHeroLayerRenderer.kt: TS missing functions 1/1, types 0/0
-- ui/stage/StageModels.kt: TS missing functions 13/15, types 23/23
-- ui/stage/StageSpriteCache.kt: TS missing functions 25/25, types 9/9
-- ui/stage/StageSpriteHooks.kt: TS missing functions 3/3, types 0/0
+- ui/stage/CyberSectorBiome.kt: TS missing functions 0/1, types 0/3
+- ui/stage/HeroFedSheetLoader.kt: TS missing functions 8/8, types 1/2
+- ui/stage/HeroModularAtlases.kt: TS missing functions 0/1, types 0/2
+- ui/stage/HeroPaperDollRenderer.kt: TS missing functions 14/20, types 2/3
+- ui/stage/SpriteClip.kt: TS missing functions 0/2, types 0/3
+- ui/stage/StageActorRenderer.kt: TS missing functions 0/1, types 0/0
+- ui/stage/StageBackdropRenderer.kt: TS missing functions 0/1, types 0/0
+- ui/stage/StageFxRenderer.kt: TS missing functions 0/1, types 0/0
+- ui/stage/StageHaptics.kt: TS missing functions 1/3, types 0/1
+- ui/stage/StageHeroLayerRenderer.kt: TS missing functions 0/1, types 0/0
+- ui/stage/StageModels.kt: TS missing functions 3/15, types 0/23
+- ui/stage/StageSpriteCache.kt: TS missing functions 24/25, types 6/9
+- ui/stage/StageSpriteHooks.kt: TS missing functions 2/3, types 0/0
 - ui/state/LocalDerived.kt: TS missing functions 0/0, types 0/0
 - ui/theme/Color.kt: TS missing functions 0/0, types 0/0
 - ui/theme/Theme.kt: TS missing functions 1/1, types 0/0
 - ui/theme/Themes.kt: TS missing functions 2/2, types 2/2
-- ui/theme/Tokens.kt: TS missing functions 1/2, types 8/8
+- ui/theme/Tokens.kt: TS missing functions 1/2, types 7/8
 - ui/theme/TrainingRankColors.kt: TS missing functions 1/1, types 1/1
 - ui/theme/Type.kt: TS missing functions 0/0, types 2/2
 - ui/theme/UiThemePreference.kt: TS missing functions 1/2, types 1/1
-- ui/tier/BeastTierPreset.kt: TS missing functions 9/9, types 1/1
-- ui/tier/ForgeTierPreset.kt: TS missing functions 4/5, types 1/1
-- ui/tier/GearTierPreset.kt: TS missing functions 4/5, types 1/1
-- ui/TierStyling.kt: TS missing functions 8/8, types 3/3
+- ui/tier/BeastTierPreset.kt: TS missing functions 5/9, types 0/1
+- ui/tier/ForgeTierPreset.kt: TS missing functions 0/5, types 0/1
+- ui/tier/GearTierPreset.kt: TS missing functions 0/5, types 0/1
+- ui/TierStyling.kt: TS missing functions 1/8, types 0/3
 - ui/TrueIdleApp.kt: TS missing functions 1/1, types 1/1
-- ui/TrueIdleAppChrome.kt: TS missing functions 3/3, types 0/0
+- ui/TrueIdleAppChrome.kt: TS missing functions 2/3, types 0/0

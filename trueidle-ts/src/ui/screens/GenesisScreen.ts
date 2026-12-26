@@ -1,11 +1,13 @@
 import { colors, spacing, type, sizing } from "../theme";
 import { sectionChromeHTML } from "../components/SectionChrome";
+import { rosterRowHTML } from "../components/RosterRow";
 import { segmentedTabsHTML } from "../components/SegmentedTabs";
 import { tierStarsHTML } from "../components/TierStars";
 
 export interface GenesisScreenProps {
   selectedKind?: "beasts" | "necromancy" | "upgrades";
   className?: string;
+  [key: string]: any;
 }
 
 export function genesisScreenHTML(props: GenesisScreenProps): string {
@@ -48,6 +50,7 @@ function genesisSectionHTML(kind: string): string {
     <div class="genesis-upgrades">
       <p class="genesis-upgrades-empty" style="color:${colors.textDisabled};">UPGRADES SECTION</p>
     </div>
+    ${rosterRowHTML({name:"BEAST",rank:1,stars:1,dpsText:"1 DPS",meta:"META"})}
   `;
 }
 

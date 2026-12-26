@@ -1,0 +1,833 @@
+/* alchemy.css — self-contained styles for AlchemyScreen.ts.
+   Every selector is scoped to .alchemy- so the module can be dropped into GameUI untouched. */
+
+.alchemy-screen {
+  --alchemy-accent: var(--hp-green, #44ff88);
+  --alchemy-green: var(--hp-green, #44ff88);
+  --alchemy-red: var(--hp-red, #ff4444);
+  --alchemy-gold: var(--gold, #ffaa00);
+  --alchemy-cyan: var(--neon, #00f0ff);
+  --alchemy-diamond: var(--diamond, #00ffff);
+  --alchemy-bg: var(--bg-deep, #06060e);
+  --alchemy-surface: var(--bg-surface, #0a0a14);
+  --alchemy-panel: var(--bg-panel, #0d0d1a);
+  --alchemy-border: var(--border, #1a1d24);
+  --alchemy-border-bright: var(--border-bright, #2a2d34);
+  --alchemy-text: var(--text, #c8ccd4);
+  --alchemy-muted: var(--text-muted, #6a6e7a);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 100%;
+  padding: 14px 16px 28px;
+  color: var(--alchemy-text);
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(68, 255, 136, 0.08), transparent 45%),
+    radial-gradient(ellipse at 90% 8%, rgba(0, 240, 255, 0.04), transparent 42%),
+    var(--alchemy-bg);
+  font-family: "JetBrains Mono", "Cascadia Code", "Fira Code", monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  box-sizing: border-box;
+}
+
+.alchemy-screen *,
+.alchemy-screen *::before,
+.alchemy-screen *::after {
+  box-sizing: border-box;
+}
+
+/* ─── Section banner ─────────────────────────────────────────────── */
+
+.alchemy-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 16px 13px 20px;
+  border: 1px solid rgba(68, 255, 136, 0.42);
+  background:
+    linear-gradient(90deg, rgba(68, 255, 136, 0.16) 0%, rgba(10, 10, 20, 0.96) 48%, var(--alchemy-surface) 100%);
+  overflow: hidden;
+}
+
+.alchemy-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.015) 0 1px,
+    transparent 1px 3px
+  );
+}
+
+.alchemy-banner-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--alchemy-green), rgba(68, 255, 136, 0.25));
+  box-shadow: 0 0 14px rgba(68, 255, 136, 0.7);
+}
+
+.alchemy-banner-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.alchemy-banner-code {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--alchemy-green);
+  text-transform: uppercase;
+}
+
+.alchemy-banner-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  line-height: 1.1;
+  color: #f5f2ea;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(68, 255, 136, 0.25);
+}
+
+.alchemy-banner-sub {
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  color: var(--alchemy-muted);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.alchemy-banner-readout {
+  position: relative;
+  z-index: 1;
+  margin-left: auto;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 170, 0, 0.42);
+  background: rgba(255, 170, 0, 0.07);
+  color: var(--alchemy-gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Tech cards ─────────────────────────────────────────────────── */
+
+.alchemy-card {
+  position: relative;
+  border: 1px solid var(--alchemy-border);
+  background:
+    linear-gradient(180deg, rgba(18, 24, 22, 0.97), rgba(9, 11, 15, 0.99));
+  border-radius: 2px;
+}
+
+.alchemy-card-growth {
+  border-top-color: rgba(68, 255, 136, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.alchemy-card-growth::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(68, 255, 136, 0.8) 0 12px,
+    transparent 12px 18px
+  );
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.alchemy-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px 10px;
+  border-bottom: 1px solid rgba(42, 45, 52, 0.85);
+}
+
+.alchemy-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.alchemy-card-mark {
+  width: 3px;
+  height: 14px;
+  flex: none;
+  background: var(--alchemy-green);
+  box-shadow: 0 0 8px rgba(68, 255, 136, 0.6);
+}
+
+.alchemy-card-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  color: #eef2f7;
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alchemy-card-tag {
+  flex: none;
+  padding: 2px 7px;
+  border: 1px solid rgba(68, 255, 136, 0.35);
+  background: rgba(68, 255, 136, 0.06);
+  color: var(--alchemy-green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.alchemy-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+/* ─── Mastery lab ────────────────────────────────────────────────── */
+
+.alchemy-lab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 112px;
+  border: 1px solid rgba(68, 255, 136, 0.45);
+  background:
+    radial-gradient(circle at 50% 78%, rgba(68, 255, 136, 0.18), transparent 46%),
+    linear-gradient(180deg, rgba(8, 16, 12, 0.7), rgba(4, 6, 10, 0.96));
+  overflow: hidden;
+}
+
+.alchemy-lab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(68, 255, 136, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(68, 255, 136, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 88%);
+  pointer-events: none;
+}
+
+.alchemy-lab-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -34px;
+  width: 220px;
+  height: 110px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(68, 255, 136, 0.32), transparent 66%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.alchemy-lab-svg {
+  position: relative;
+  z-index: 1;
+  width: 220px;
+  max-width: 60%;
+  height: 92px;
+  color: rgba(68, 255, 136, 0.88);
+  filter: drop-shadow(0 0 12px rgba(68, 255, 136, 0.35));
+}
+
+.alchemy-lab-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, transparent, rgba(4, 6, 10, 0.92));
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.alchemy-lab-online {
+  color: var(--alchemy-green);
+}
+
+.alchemy-lab-formulas {
+  color: #eef2f7;
+}
+
+/* ─── XP progress ────────────────────────────────────────────────── */
+
+.alchemy-xp {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.alchemy-xp-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.alchemy-xp-label {
+  color: var(--alchemy-green);
+  font-weight: 700;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alchemy-xp-level {
+  flex: none;
+  margin-left: auto;
+  padding: 1px 7px;
+  border: 1px solid rgba(68, 255, 136, 0.5);
+  background: rgba(68, 255, 136, 0.1);
+  color: var(--alchemy-green);
+  font-weight: 800;
+}
+
+.alchemy-xp-value {
+  flex: none;
+  color: var(--alchemy-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.alchemy-xp-track {
+  position: relative;
+  height: 9px;
+  border: 1px solid rgba(68, 255, 136, 0.38);
+  background: rgba(2, 6, 8, 0.9);
+  overflow: hidden;
+}
+
+.alchemy-xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, rgba(68, 255, 136, 0.4), var(--alchemy-green));
+  box-shadow: 0 0 12px rgba(68, 255, 136, 0.55);
+  transition: width 0.25s ease;
+}
+
+.alchemy-xp-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 18px,
+    rgba(0, 0, 0, 0.45) 18px 20px
+  );
+  pointer-events: none;
+}
+
+/* ─── Catalytic synthesis column ─────────────────────────────────── */
+
+.alchemy-reactor {
+  position: relative;
+  height: 34px;
+  border: 1px solid rgba(68, 255, 136, 0.45);
+  background: var(--alchemy-bg);
+  overflow: hidden;
+}
+
+.alchemy-reactor-fluid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(90deg, rgba(68, 255, 136, 0.12), rgba(68, 255, 136, 0.34));
+  overflow: hidden;
+  transition: width 0.3s ease;
+}
+
+.alchemy-reactor-fluid::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 12px;
+  margin-top: -6px;
+  background:
+    radial-gradient(ellipse 50% 50% at 50% 50%, transparent 55%, rgba(68, 255, 136, 0.65) 60%, transparent 68%);
+  opacity: 0.8;
+}
+
+.alchemy-bubble {
+  position: absolute;
+  bottom: 8px;
+  left: calc(8% + var(--alchemy-bubble-index) * 12%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(68, 255, 136, 0.85);
+  animation: alchemy-bubble-rise 2.8s linear infinite;
+  animation-delay: calc(var(--alchemy-bubble-index) * -0.4s);
+  opacity: 0;
+}
+
+.alchemy-reactor-label {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 10px;
+  color: rgba(238, 242, 247, 0.86);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+}
+
+/* ─── Protocol upgrade cards ─────────────────────────────────────── */
+
+.alchemy-upgrade-list {
+  gap: 8px;
+  padding-top: 10px;
+}
+
+.alchemy-upgrade-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--alchemy-border-bright);
+  background: linear-gradient(180deg, rgba(20, 23, 28, 0.98), rgba(12, 14, 18, 0.98));
+}
+
+.alchemy-upgrade-card.alchemy-upgrade-ready {
+  border-color: rgba(68, 255, 136, 0.35);
+}
+
+.alchemy-protocol-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border: 1px solid rgba(68, 255, 136, 0.28);
+  border-radius: 3px;
+  background: var(--alchemy-bg);
+  color: rgba(68, 255, 136, 0.5);
+}
+
+.alchemy-protocol-icon.alchemy-protocol-icon-lit {
+  border-color: rgba(68, 255, 136, 0.55);
+  color: rgba(68, 255, 136, 0.85);
+}
+
+.alchemy-protocol-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.alchemy-upgrade-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.alchemy-upgrade-name {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: #eef2f7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alchemy-upgrade-desc {
+  font-size: 10px;
+  color: var(--alchemy-green);
+  overflow-wrap: anywhere;
+}
+
+.alchemy-upgrade-rank {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--alchemy-green);
+}
+
+.alchemy-upgrade-rank.alchemy-upgrade-rank-max {
+  color: var(--alchemy-gold);
+}
+
+/* ─── List header + bulk selector ────────────────────────────────── */
+
+.alchemy-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 2px 0;
+  flex-wrap: wrap;
+}
+
+.alchemy-list-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--alchemy-green);
+  text-transform: uppercase;
+}
+
+.alchemy-last-brewed {
+  margin-left: auto;
+  padding: 2px 8px;
+  border: 1px solid rgba(68, 255, 136, 0.32);
+  background: rgba(68, 255, 136, 0.06);
+  color: var(--alchemy-green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.alchemy-qty-row {
+  display: flex;
+  gap: 8px;
+}
+
+.alchemy-qty-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 38px;
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────── */
+
+.alchemy-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 1px solid var(--alchemy-border-bright);
+  border-radius: 2px;
+  background: rgba(20, 23, 28, 0.72);
+  color: var(--alchemy-muted);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.alchemy-btn:hover:not(:disabled) {
+  border-color: rgba(68, 255, 136, 0.55);
+  color: #eef2f7;
+}
+
+.alchemy-btn:focus-visible {
+  outline: 1px solid var(--alchemy-green);
+  outline-offset: 2px;
+}
+
+.alchemy-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.alchemy-btn.alchemy-btn-filled {
+  border-color: rgba(68, 255, 136, 0.7);
+  background: rgba(68, 255, 136, 0.14);
+  color: var(--alchemy-green);
+  box-shadow: inset 0 0 14px rgba(68, 255, 136, 0.08);
+}
+
+.alchemy-btn.alchemy-btn-filled:hover:not(:disabled) {
+  border-color: var(--alchemy-green);
+  background: rgba(68, 255, 136, 0.22);
+  box-shadow: 0 0 14px rgba(68, 255, 136, 0.22);
+  color: #eafff2;
+}
+
+.alchemy-btn-upgrade {
+  flex: 0 0 120px;
+  height: 48px;
+}
+
+.alchemy-btn-brew {
+  flex: 0 0 112px;
+  height: 48px;
+}
+
+/* ─── Potion workbench cards ─────────────────────────────────────── */
+
+.alchemy-potion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alchemy-potion-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--alchemy-border-bright);
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(20, 23, 28, 0.98), rgba(11, 13, 17, 0.99));
+}
+
+.alchemy-potion-card.alchemy-ready {
+  border-color: rgba(68, 255, 136, 0.6);
+  box-shadow: 0 0 0 1px rgba(68, 255, 136, 0.08), inset 0 0 26px rgba(68, 255, 136, 0.035);
+  animation: alchemy-ready-beacon 2.8s ease-in-out infinite;
+}
+
+.alchemy-potion-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border: 1px solid var(--alchemy-tier);
+  border-radius: 3px;
+  background: var(--alchemy-bg);
+  color: var(--alchemy-tier);
+}
+
+.alchemy-potion-art svg {
+  width: 28px;
+  height: 34px;
+}
+
+.alchemy-potion-card:not(.alchemy-ready) .alchemy-potion-art {
+  opacity: 0.55;
+}
+
+.alchemy-potion-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.alchemy-potion-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.alchemy-tier-chip {
+  flex: none;
+  padding: 1px 5px;
+  border: 1px solid var(--alchemy-tier);
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--alchemy-tier);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.3px;
+}
+
+.alchemy-potion-name {
+  margin: 0;
+  min-width: 0;
+  color: #eef2f7;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alchemy-potion-effect {
+  color: var(--alchemy-tier);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alchemy-potion-desc {
+  margin: 0;
+  color: #d8dde6;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.alchemy-potion-req-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.alchemy-potion-req {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alchemy-potion-req.alchemy-req-ok {
+  color: var(--alchemy-green);
+}
+
+.alchemy-potion-req.alchemy-req-missing {
+  color: var(--alchemy-red);
+}
+
+.alchemy-potion-have {
+  color: var(--alchemy-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ─── Responsive + motion ────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  .alchemy-banner {
+    flex-wrap: wrap;
+  }
+
+  .alchemy-banner-readout {
+    margin-left: 0;
+  }
+
+  .alchemy-potion-card,
+  .alchemy-upgrade-card {
+    flex-wrap: wrap;
+  }
+
+  .alchemy-btn-brew,
+  .alchemy-btn-upgrade {
+    flex: 1 1 120px;
+    margin-left: auto;
+  }
+
+  .alchemy-card-head {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .alchemy-xp-value {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .alchemy-screen {
+    padding: 10px 10px 22px;
+  }
+
+  .alchemy-banner-title {
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+
+  .alchemy-qty-row {
+    flex-wrap: wrap;
+  }
+
+  .alchemy-qty-btn {
+    flex: 1 1 calc(33.333% - 6px);
+  }
+}
+
+@keyframes alchemy-bubble-rise {
+  0% {
+    transform: translate3d(0, 10px, 0) scale(0.7);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(10px, -26px, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes alchemy-ready-beacon {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(68, 255, 136, 0.08), inset 0 0 26px rgba(68, 255, 136, 0.035);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(68, 255, 136, 0.3), inset 0 0 30px rgba(68, 255, 136, 0.07);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alchemy-ready,
+  .alchemy-bubble {
+    animation: none;
+  }
+
+  .alchemy-bubble {
+    opacity: 0.45;
+  }
+
+  .alchemy-xp-fill,
+  .alchemy-reactor-fluid {
+    transition: none;
+  }
+}

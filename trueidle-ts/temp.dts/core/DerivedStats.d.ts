@@ -1,0 +1,35 @@
+import { GameState } from "../model/GameState";
+export interface Derived {
+    str: number;
+    intVal: number;
+    vit: number;
+    luck: number;
+    atkSpeed: number;
+    maxHp: number;
+    maxShield: number;
+    maxMana: number;
+    weaponDmg: number;
+    armorDef: number;
+    lootChance: number;
+    tameChance: number;
+    smiteBonus: number;
+    ringBonus: number;
+    dmgMultiplier: number;
+    critChance: number;
+    critDamage: number;
+    xpGain: number;
+    physicalDamage: number;
+    gearScore: number;
+    healthRegen: number;
+    shieldRegen: number;
+    manaRegen: number;
+    damageReduction: number;
+    lifesteal: number;
+    healBoost: number;
+    struggleHpBonus: number;
+    struggleDefBonus: number;
+    struggleManaBonus: number;
+    struggleAtkBonus: number;
+    struggleShieldBonus: number;
+}
+export declare function derivedStats(s: GameState): Derived;

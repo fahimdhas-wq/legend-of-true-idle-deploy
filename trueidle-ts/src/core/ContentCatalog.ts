@@ -1,10 +1,11 @@
 // ContentCatalog.ts — equipment groups, forge recipes and catalog additions
 // (mirror of Kotlin core/ContentCatalog.kt + core/Equipment.kt).
 
-import { Achievement, DisciplineUpgrade, InventoryItem, Talent, TrainingNode } from "../model/GameState";
+import { Achievement, DisciplineUpgrade, GameState, InventoryItem, Talent, TrainingNode } from "../model/GameState";
 import { ORE_PER_BATCH, ORES, barName } from "./ForgingCatalog";
 import { TIER_IDS } from "./TierConfig";
 import * as TrainingCaps from "./TrainingCaps";
+import { canonicalNameFor } from "./EquipmentVisualCatalogue";
 
 /** Kotlin ContentCatalog.normalizeNode: clamp rank/level, cap maxLevel, set next price. */
 export function normalizeNode(node: TrainingNode): TrainingNode {
@@ -32,54 +33,32 @@ export const EXTRA_TRAINING_NODES = [] as const;
 
 // ---- Equipment groups (Kotlin Equipment.kt) ----
 
-export const SLOT_RIFLE = "Rifle";
-export const SLOT_SIDEARM = "Sidearm";
-export const SLOT_BLADE = "Blade";
-export const SLOT_VISOR = "Visor";
-export const SLOT_VEST = "Vest";
-export const SLOT_GRIPS = "Grips";
-export const SLOT_PANTS = "Pants";
-export const SLOT_BOOTS = "Boots";
-export const SLOT_DUSTER = "Duster";
-export const SLOT_RIG = "Rig";
-export const SLOT_NODE_I = "Node I";
-export const SLOT_NODE_II = "Node II";
-export const SLOT_NODE_III = "Node III";
+import { ARMOR_SLOTS, GROUPS, NODE_SLOTS, SLOT_BLADE, SLOT_RIFLE, SLOT_SIDEARM, canonicalSlot, isWeapon } from "./SlotRules";
 
-export const WEAPON_SLOTS: readonly string[] = [SLOT_RIFLE, SLOT_SIDEARM, SLOT_BLADE];
-export const ARMOR_SLOTS: readonly string[] = [
-  SLOT_VISOR, SLOT_VEST, SLOT_GRIPS, SLOT_PANTS, SLOT_BOOTS, SLOT_DUSTER, SLOT_RIG,
-];
-export const NODE_SLOTS: readonly string[] = [SLOT_NODE_I, SLOT_NODE_II, SLOT_NODE_III];
+export * from "./SlotRules";
 
-export const GROUPS: readonly string[] = [
-  SLOT_NODE_I, SLOT_NODE_II, SLOT_NODE_III,
-  SLOT_RIFLE, SLOT_SIDEARM, SLOT_BLADE,
-  SLOT_VISOR, SLOT_VEST, SLOT_GRIPS, SLOT_PANTS, SLOT_BOOTS, SLOT_DUSTER, SLOT_RIG,
-];
-
-export const SLOTS: readonly string[] = [...WEAPON_SLOTS, ...ARMOR_SLOTS, ...NODE_SLOTS];
-
-export const LEGACY_NAMES: Record<string, string> = {
-  "Iron Greatsword": SLOT_BLADE,
-  "Steel Plate": SLOT_VEST,
-  "Rusty Blade": SLOT_BLADE,
-  "Tattered Leather": SLOT_DUSTER,
-  "Ember Band": SLOT_NODE_I,
-  "Warden Sigil": SLOT_NODE_II,
-};
-
-export function canonicalSlot(slot: string, name: string = ""): string {
-  if (name in LEGACY_NAMES) return LEGACY_NAMES[name];
-  if (slot === "Weapon") return SLOT_RIFLE;
-  if (slot === "Armor") return SLOT_VEST;
-  if (slot === "Ring") return SLOT_NODE_I;
-  if (slot === "Amulet") return SLOT_NODE_II;
-  return slot;
+/** Kotlin Equipment.equipped: first equipped inventory item matching a canonical slot. */
+export function equipped(state: GameState, slot: string): InventoryItem | undefined {
+  const canonical = canonicalSlot(slot);
+  return state.inventory.find(
+    (item) =>
+      item.isEquipped &&
+      canonicalSlot(item.slot, item.name).toLowerCase() === canonical.toLowerCase(),
+  );
 }
 
-export function isWeapon(slot: string): boolean {
-  return WEAPON_SLOTS.some(s => s.toLowerCase() === slot.toLowerCase()) || slot.toLowerCase() === "weapon";
+/** Kotlin Equipment.weaponDisplayRole. */
+export function weaponDisplayRole(slot: string): string {
+  switch (canonicalSlot(slot)) {
+    case SLOT_BLADE:
+      return "DAGGER";
+    case SLOT_RIFLE:
+      return "RIFLE";
+    case SLOT_SIDEARM:
+      return "MINIGUN";
+    default:
+      return slot.toUpperCase();
+  }
 }
 
 export function isArmorOrNode(slot: string): boolean {
@@ -181,26 +160,7 @@ export function familyForTier(tier: number): string {
   return "Apex";
 }
 
-const SLOT_LABEL: Record<string, string> = {
-  [SLOT_RIFLE]: "Carbine", [SLOT_SIDEARM]: "Vulcan", [SLOT_BLADE]: "Blade",
-  [SLOT_VISOR]: "Visor", [SLOT_VEST]: "Vest", [SLOT_GRIPS]: "Grips", [SLOT_PANTS]: "Pants",
-  [SLOT_BOOTS]: "Boots", [SLOT_DUSTER]: "Duster", [SLOT_RIG]: "Rig",
-  [SLOT_NODE_I]: "Node I", [SLOT_NODE_II]: "Node II", [SLOT_NODE_III]: "Node III",
-};
-
-const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
-
-/**
- * Deterministic item name. The Kotlin build reads authored names from the 511-line
- * EquipmentVisualCatalogue; this mirror keeps the same family + mark shape until that table is ported.
- */
-export function canonicalNameFor(slot: string, tier: number): string {
-  const canonical = canonicalSlot(slot);
-  const safeTier = Math.max(1, Math.min(TIER_IDS.length, tier));
-  const family = familyForTier(safeTier);
-  const markIdx = Math.max(0, Math.min(ROMAN.length - 1, (safeTier - 1) % 6));
-  return `${family} ${SLOT_LABEL[canonical] ?? canonical} MK-${ROMAN[markIdx]}`;
-}
+export { canonicalNameFor };
 
 // ---- Forge recipes (Kotlin ContentCatalog.RECIPES_BY_GROUP) ----
 

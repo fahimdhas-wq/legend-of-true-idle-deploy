@@ -1,32 +1,61 @@
-# Rust / TypeScript split — top bar chrome add
+# Rust and TypeScript split and plan
 
-## Added in this pass
+## Current split
 
-- `trueidle-ts/src/ui/TopBar.ts`
-  - settings shortcut chip: `data-action="open-settings"`, Kotlin label `Settings`, 48dp-class touch target replaced by a `button`.
-  - daily reward dot on the settings shortcut: rendered when `dailyRewardReady` is true; Kotlin dot is `SecondaryGold`, 6dp, offset top-end.
-  - sound toggle chip: `data-action="toggle-sound"`, Kotlin behavior mirrors `automation.soundEnabled`, label `SOUND`.
-  - scanline toggle chip: `data-action="toggle-scanline"`, Kotlin behavior mirrors `automation.scanlineEffectsEnabled`, label `SCAN`.
-- `trueidle-ts/src/ui/Shell.ts`
-  - top bar now renders `TopBar.render(...)` with `dailyRewardReady`, `soundEnabled`, `scanlinesEnabled`, and the three callbacks.
-  - `bindShell(...)` now threads `onOpenSettings`, `onToggleSound`, `onToggleScanline` into the top bar binding.
-- `trueidle-ts/src/ui/GameUI.ts`
-  - `bindShellTabs(...)` wires the three callbacks:
-    - settings: opens the current settings dialog if present.
-    - sound: flips `automation.soundEnabled` and re-renders.
-    - scanline: flips `automation.scanlineEffectsEnabled` and re-renders.
+### Rust side that is now cleaner
 
-## Kotlin labels and behavior matched
+- `LogEntry`
+- `LootItem`
+- `OfflineLoot`
+- `CraftCelebration`
+- `Achievement`
 
-- Top bar settings shortcut label: `Settings`.
-- Daily reward dot condition: any unclaimed daily reward is pending. TS proxies that with `dailyRewardReady` from `state.dailyLogin.pendingClaimCount > 0` for now.
-- Sound chip label: `SOUND`.
-- Scanline chip label: `SCAN`.
-- Chip state mirrors the real `automation` booleans.
+These now have one canonical home in `model.rs`.
 
-## Gap to finish
+`logs.rs` is now only a re-export file. `lib.rs` no longer declares `pub mod logs;`.
 
-- TS `dailyRewardReady` derivation is a local proxy. Match the exact Kotlin `DailyLoginDetector.hasAnyUnclaimedReward(state.dailyLogin)` rule when the TS daily model is wired.
-- The settings dialog binding used in this pass is a placeholder (`this.settingsDialog` may be null). Replace it with the real TS settings dialog API once available.
-- Bottom bar settings tab still needs its own daily reward dot and semantic state description to fully match the Kotlin bottom navigation.
-- Visual chrome polish (chip icons, dot offset, chip colors, hover/focus states) should be aligned to the Kotlin look once the real TS theme/icons settle.
+I also removed the stray alias `pub use crate::logs::LogEntry as LogEntry_from_logs` that I had added during cleanup.
+
+### Rust side still needs a decision
+
+- `CombatResolution`
+  - `engine/combat_res.rs` vs `engine/combat_resolution.rs`
+  - they are different structs with the same name
+  - the crate currently uses `engine/combat_resolution::CombatResolution` for the `GameEngine.combat` field and for `tick`
+  - I did not delete `combat_res.rs` because I first want to decide whether it is a stale copy or a separate type
+
+- settings structs
+  - `DisplaySettings`
+  - `AutomationSettings`
+  - `PotionSettings`
+  - `DevSettings`
+  - `DailyLoginState`
+  - these appear in both `model.rs` and `settings.rs`
+  - I did not delete them yet because they may be intentionally separate runtime vs saved types
+
+### TypeScript side
+
+The TS public surface I checked from the working entry point is small:
+- `barHeight`, `barWidth`, `fmt`, `fmtShort`, `formatLong`, `radialValue`, `roundPercent`
+
+I did not find a duplicate in that surface.
+
+## What I changed
+
+- Removed duplicate definitions for the five log/data types
+- Replaced `logs.rs` with a re-export
+- Removed `pub mod logs;` from `lib.rs`
+- Removed the stray alias in `model.rs`
+
+## What still needs to happen
+
+1. Decide what to do with `engine/combat_res.rs`.
+2. Decide whether the `settings.rs` copies are duplicates or separate types.
+3. Remove or rename the remaining duplicates one at a time, with Kotlin as the updated source of truth.
+4. Run `cargo check --lib` after each change.
+5. Continue the RS-to-TS mapping after the Rust surface is cleaner.
+6. Run API Extractor again after Rust is healthy and continue parity checks.
+
+## Notes on the build
+
+Cargo is installed, but `cargo test --lib` is currently blocked because only Git's `link.exe` is available (no MSVC linker).

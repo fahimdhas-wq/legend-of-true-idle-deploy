@@ -1,7 +1,7 @@
 import { TopBar } from "./TopBar";
 import { BottomBar } from "./BottomBar";
 import { GameState } from "../model/GameState";
-import { bootLoginScreenHTML, bindBootLogin } from "./screens/BootLoginScreen";
+import { bindBootLogin } from "./screens/BootLoginScreen";
 import { fmtShort } from "../core/format";
 import { floorOf } from "../core/StageHierarchy";
 
@@ -60,12 +60,6 @@ export function bootFrameHTML(props: ShellProps): string {
   const { state, onSelectTab, children } = props;
   return `
     <div class="shell boot-frame">
-      ${bootLoginScreenHTML({
-        scanlinesEnabled: state.automation.scanlineEffectsEnabled,
-        particlesEnabled: state.automation.particleEffectsEnabled,
-        soundEnabled: state.automation.soundEnabled,
-        hasCompletedBootSequence: state.meta.hasCompletedBootSequence,
-      })}
       <div class="shell-main">
         ${children}
       </div>

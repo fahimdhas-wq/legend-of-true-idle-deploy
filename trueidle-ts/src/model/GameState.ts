@@ -97,9 +97,11 @@ export interface SlayerTask {
   isCompleted: boolean;
 }
 
+export type SlayerAutomationStrategy = "QUICK_HUNT" | "MAINTAIN_BOARD" | "MAXIMUM_RANK" | "CUSTOM";
+
 export interface SlayerAutomationSettings {
   enabled: boolean;
-  strategy: "QUICK_HUNT" | "MAINTAIN_BOARD" | "MAXIMUM_RANK" | "CUSTOM";
+  strategy: SlayerAutomationStrategy;
   quickHuntTargetRank: number;
   globalTargetRank: number;
   slotTargetRanks: number[];
@@ -156,6 +158,7 @@ export interface PlayerState {
   shield: number;
   mana: number;
   stageIndex: number;
+  currentFloor: number;
   maxStageIndex: number;
   killsInStage: number;
   autoAdvance: boolean;

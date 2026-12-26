@@ -1,7 +1,6 @@
 import { colors, spacing } from "../theme";
 import { icons } from "../theme/icons";
 import { panelHTML, PANEL_CLASS } from "../components/Panel";
-import { buttonHTML, BUTTON_CLASS, BUTTON_SMALL_CLASS } from "../components/SciFiButton";
 import { gaugeHTML, GAUGE_CLASS } from "../components/Gauge";
 import { fmtShort, fmt } from "../../core/format";
 import { GameState } from "../../model/GameState";
@@ -137,3 +136,8 @@ function derivedForOverview(state: GameState) {
     gearScore: (d.gearScore as any) ?? 0,
   };
 }
+
+export function classScreenHTML(props: { state: GameState; activeSection?: any; onSelectSection?: any; slayerHTML?: string; harvestHTML?: string; forgeHTML?: string; alchemyHTML?: string; genesisHTML?: string; slayerTabHTML?: string; talentHTML?: string; }): string {
+  return classScreenBody(props.state);
+}
+export type ClassSubSection = string;

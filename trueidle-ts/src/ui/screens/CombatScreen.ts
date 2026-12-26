@@ -1,5 +1,9 @@
 import { colors, spacing } from "../theme";
 import { gaugeHTML } from "../components/Gauge";
+import { combatGaugeHTML } from "../components/CombatGauge";
+import { dialogHTML } from "../components/Dialog";
+import { floorControlsHTML } from "../components/FloorSelector";
+import { tacticalCardHTML } from "../components/SectionTacticalCards";
 import { panelHTML, PANEL_CLASS } from "../components/Panel";
 import { clashBannerHTML } from "../components/ClashBanner";
 import { progressionBannerHTML, ProgressionPosition } from "../components/ProgressionBanner";
@@ -211,6 +215,10 @@ export function combatScreenBody(s: GameState, logOptions: CombatScreenOptions =
     <span id="combat-section-stage" class="combat-anchor"></span>
     ${battleStageCanvasHTML({ heightPx: 210 })}
     ${stageCard}
+    ${combatGaugeHTML({label:"HP",valueText:fmt(s.player.hp)+" / "+fmt(d.maxHp),ratio:playerPct,color:colors.hp})}
+    ${dialogHTML(clashText,"")}
+    ${floorControlsHTML({} as any)}
+    ${tacticalCardHTML({title:"T",accent:colors.chrome,body:""})}
     ${progressionBannerHTML(position, 10, "MAP", m.isBoss ? colors.enemyHp : colors.chrome)}
     ${clashBannerHTML(clashText, clashColor)}
     <div class="combat-pair">

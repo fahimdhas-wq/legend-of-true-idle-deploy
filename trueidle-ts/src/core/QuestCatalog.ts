@@ -1,6 +1,15 @@
 // core/QuestCatalog.ts — TS port of Kotlin core/QuestCatalog.kt (24 quests, 4 boards)
 
 export type QuestPeriod = "DAILY" | "WEEKLY" | "MONTHLY" | "REPEATED";
+export const QuestPeriod = {
+  DAILY: "DAILY" as QuestPeriod,
+  WEEKLY: "WEEKLY" as QuestPeriod,
+  MONTHLY: "MONTHLY" as QuestPeriod,
+  REPEATED: "REPEATED" as QuestPeriod,
+} as const;
+export function periodLabel(p: QuestPeriod): string {
+  return p;
+}
 
 export interface QuestDefinition {
   id: string;

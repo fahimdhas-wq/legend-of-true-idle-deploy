@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, basename } from "node:path";
 
 const ROOT = process.cwd();
-const KOTLIN = join(ROOT, "kotlin-reference/app/src/main/java/com/aistudio/trueidle");
+const KOTLIN = join(ROOT, "kotlin-reference");
 const TS = join(ROOT, "trueidle-ts/src");
 const RUST = join(ROOT, "trueidle-engine/src");
 const OUT = join(ROOT, "docs/PARITY_REPORT.md");

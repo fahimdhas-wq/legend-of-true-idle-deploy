@@ -31,7 +31,11 @@ export const FORMAT = SAVE_FORMAT;
 export const SLOT = "slot";
 export const PREV = "slot.prev";
 export const QUARANTINE = "slot.quarantine";
+export const SANDBOX_SLOT = "slot.sandbox";
+export const SANDBOX_PREV = "slot.sandbox.prev";
+export const SANDBOX_QUARANTINE = "slot.sandbox.quarantine";
 const SLOTS_KEY = "trueidle_save_slots_v1";
+const SANDBOX_ACTIVE_KEY = "trueidle_sandbox_active_v1";
 
 function storage(): Storage | null {
   try {
@@ -46,7 +50,7 @@ export function slotsKey(slotId: number): string {
 }
 
 export function crcHex(text: string): string {
-  return crc32OfAscii(text).toString(16).padStart(8, "0");
+  return crc32OfUtf8(text).toString(16).padStart(8, "0");
 }
 
 /** Kotlin SaveRepository.crc: CRC32 of UTF-8 bytes as 8 lowercase hex digits. */
@@ -161,6 +165,100 @@ export function loadSave(): GameState | null {
   return outcome.kind === "ok" || outcome.kind === "recovered" ? outcome.state : null;
 }
 
+// ─── Sandbox save slot (Kotlin SandboxSwitch.kt / SaveRepository) ───
+// The sandbox is a completely separate slot. The normal slot is never written
+// while the sandbox is active, and the sandbox slot is never written while it
+// is inactive (except when the player explicitly copies the normal save).
+
+/** Encode, self-verify, then rotate the old valid sandbox slot into its prev. */
+export function saveSandboxSave(state: GameState): boolean {
+  try {
+    const raw = exportText(state);
+    if (decodeRaw(raw) == null) return false;
+    const old = readSlot(SANDBOX_SLOT);
+    if (old != null && decodeRaw(old) != null) writeSlot(SANDBOX_PREV, old);
+    writeSlot(SANDBOX_SLOT, raw);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function loadSandboxOutcome(): LoadOutcome {
+  const main = readSlot(SANDBOX_SLOT);
+  if (main != null && hasFutureSchema(main)) {
+    try { writeSlot(SANDBOX_QUARANTINE, main); } catch { return { kind: "failed", reason: "SAVE_NEWER_VERSION_BACKUP_FAILED", raw: main }; }
+    return { kind: "failed", reason: "SAVE_NEWER_VERSION", raw: main };
+  }
+  const mainState = decodeRaw(main);
+  if (mainState) return { kind: "ok", state: mainState };
+  const prev = readSlot(SANDBOX_PREV);
+  const prevState = decodeRaw(prev);
+  if (prevState) return { kind: "recovered", state: prevState, from: SANDBOX_PREV };
+  if (main == null && prev == null) return { kind: "empty" };
+  const raw = main ?? prev;
+  try { if (raw != null) writeSlot(SANDBOX_QUARANTINE, raw); } catch { /* keep the original */ }
+  return { kind: "failed", reason: "SAVE_UNREADABLE", raw };
+}
+
+export function loadSandboxSave(): GameState | null {
+  const outcome = loadSandboxOutcome();
+  return outcome.kind === "ok" || outcome.kind === "recovered" ? outcome.state : null;
+}
+
+/** Mirrors Kotlin `sandboxRepo.exists()`: true even when the file is unreadable. */
+export function sandboxSaveExists(): boolean {
+  return readSlot(SANDBOX_SLOT) != null
+    || readSlot(SANDBOX_PREV) != null
+    || readSlot(SANDBOX_QUARANTINE) != null;
+}
+
+export function deleteSandboxSave(): boolean {
+  try {
+    const s = storage();
+    if (!s) return false;
+    for (const key of [SANDBOX_SLOT, SANDBOX_PREV, SANDBOX_QUARANTINE]) s.removeItem(key);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Kotlin profileStore.isSandbox(): remembers which slot was active across reloads. */
+export function isSandboxActive(): boolean {
+  return readSlot(SANDBOX_ACTIVE_KEY) === "1";
+}
+
+export function setSandboxActive(active: boolean): void {
+  try {
+    const s = storage();
+    if (!s) return;
+    if (active) s.setItem(SANDBOX_ACTIVE_KEY, "1");
+    else s.removeItem(SANDBOX_ACTIVE_KEY);
+  } catch {
+    // Storage may be unavailable in a private or restricted context.
+  }
+}
+
+/** Autosave/pagehide target: sandbox while active, normal slot otherwise. */
+export function saveActiveState(state: GameState): boolean {
+  return isSandboxActive() ? saveSandboxSave(state) : saveSave(state);
+}
+
+/**
+ * Boot loader: resumes the sandbox if it was active, otherwise the normal slot.
+ * A sandbox that cannot be read falls back to the normal save instead of
+ * trapping the player in a broken slot (Kotlin loadBootState).
+ */
+export function loadActiveOutcome(): LoadOutcome {
+  if (isSandboxActive()) {
+    const outcome = loadSandboxOutcome();
+    if (outcome.kind === "ok" || outcome.kind === "recovered") return outcome;
+    setSandboxActive(false);
+  }
+  return loadOutcome();
+}
+
 export function loadSlots(): SaveSlot[] {
   try {
     const raw = readSlot(SLOTS_KEY);
@@ -231,11 +329,12 @@ export function crcOk(envelope: SaveEnvelope): boolean {
   return envelope.crc32 === crcHex(envelope.payload);
 }
 
-// IEEE CRC-32, same polynomial as Kotlin java.util.zip.CRC32 and the Rust codec.
-export function crc32OfAscii(text: string): number {
-  let crc = 0xffffffff;
-  for (let i = 0; i < text.length; i++) {
-    crc ^= text.charCodeAt(i);
+// IEEE CRC-32 over UTF-8 bytes, matching Kotlin java.util.zip.CRC32 and the Rust codec.
+export function crc32OfUtf8(text: string): number {
+  const bytes = new TextEncoder().encode(text);
+  let crc = 0xffffffff >>> 0;
+  for (let i = 0; i < bytes.length; i++) {
+    crc ^= bytes[i];
     for (let j = 0; j < 8; j++) {
       if ((crc & 1) !== 0) {
         crc = (crc >>> 1) ^ 0xedb88320;

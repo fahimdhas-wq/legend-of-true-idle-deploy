@@ -1,0 +1,491 @@
+/* port-screens.css — styles for live screens/components whose TS class names had no CSS:
+   Harvest, Genesis (beasts / necromancy / upgrades), arsenal dialogs and small gaps.
+   Imported last in main.ts. */
+
+/* ─── Harvest ─── */
+.harvest-shell { display: flex; flex-direction: column; gap: 10px; padding-bottom: 24px; }
+.harvest-body { display: flex; flex-direction: column; gap: 10px; }
+.harvest-activity-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.harvest-activity-card {
+  border: 1px solid var(--border-bright);
+  background: var(--bg-panel);
+}
+.harvest-activity-card.active {
+  border-color: var(--card-color, var(--neon));
+  box-shadow: inset 0 -2px 0 var(--card-color, var(--neon));
+  background: linear-gradient(180deg, rgba(0, 240, 255, 0.04), transparent);
+}
+.harvest-activity-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.harvest-activity-card.active .harvest-activity-btn { color: var(--card-color, var(--neon)); }
+.harvest-activity-label { line-height: 1; }
+.harvest-ready-badge {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  min-width: 15px;
+  padding: 1px 4px;
+  border-radius: 9px;
+  background: var(--hp-green);
+  color: #06060e;
+  font-size: 8px;
+  font-weight: 700;
+  text-align: center;
+}
+.plots-panel,
+.harvest-upgrades-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-panel);
+}
+.plots-list { display: flex; flex-direction: column; gap: 6px; }
+.plot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-deep);
+}
+.plot-row.ready { border-color: var(--hp-green); }
+.plot-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.plot-name { font-size: 11px; font-weight: 700; letter-spacing: 0.8px; color: var(--text); }
+.plot-meta { font-size: 8px; color: var(--text-muted); letter-spacing: 0.4px; text-transform: uppercase; }
+.plot-progress { display: flex; align-items: center; gap: 6px; }
+.plot-progress-track { flex: 1 1 auto; height: 7px; background: #04060c; border: 1px solid var(--border); overflow: hidden; }
+.plot-progress-fill { height: 100%; transition: width 0.25s ease; }
+.plot-progress-label { min-width: 28px; text-align: right; font-size: 8px; color: var(--text-muted); }
+.plot-yield { font-size: 8px; font-weight: 700; letter-spacing: 0.5px; color: var(--hp-green); }
+.plot-actions { flex: 0 0 86px; display: flex; flex-direction: column; gap: 4px; }
+.plot-actions .forgery-btn { min-height: 28px; padding: 4px 6px; font-size: 9px; }
+.harvest-automation-card {
+  padding: 10px;
+  border: 1px solid var(--border-bright);
+  border-left: 3px solid var(--accent, var(--border-bright));
+  background: var(--bg-panel);
+}
+.harvest-auto-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.harvest-auto-info { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.harvest-auto-title { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--text); }
+.harvest-auto-desc { font-size: 9px; line-height: 1.4; color: var(--text-muted); }
+.harvest-auto-switch {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-deep);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.harvest-auto-switch.on {
+  border-color: var(--hp-green);
+  color: var(--hp-green);
+  background: rgba(52, 211, 153, 0.1);
+}
+.harvest-auto-switch:disabled { opacity: 0.45; cursor: default; }
+.harvest-upgrades { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 560px) { .harvest-upgrades { grid-template-columns: 1fr 1fr; } }
+.harvest-upgrade-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-panel);
+}
+.upgrades-list { display: flex; flex-direction: column; gap: 6px; }
+.upg-rank { font-size: 9px; font-weight: 700; color: var(--text-muted); letter-spacing: 0.5px; }
+
+/* ─── Genesis / Beasts / Necromancy / Upgrades ─── */
+.genesis-shell { display: flex; flex-direction: column; gap: 10px; padding-bottom: 24px; }
+.genesis-header { display: flex; flex-direction: column; gap: 4px; }
+.genesis-command-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border-bright);
+  background: linear-gradient(160deg, rgba(16, 22, 34, 0.96), rgba(8, 10, 18, 0.96));
+}
+.genesis-command-card .xp-bar { display: flex; flex-direction: column; gap: 2px; }
+.genesis-command-card .xp-bar-label { font-size: 8px; letter-spacing: 0.8px; color: var(--text-muted); text-transform: uppercase; }
+.genesis-command-card .xp-bar-track { height: 7px; background: var(--bg-deep); border: 1px solid var(--border); overflow: hidden; }
+.genesis-command-card .xp-bar-fill { height: 100%; background: var(--neon); }
+.genesis-command-card .xp-bar-text { font-size: 8px; color: var(--text-muted); }
+.genesis-xp-bar { display: flex; flex-direction: column; gap: 2px; }
+.genesis-section-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px;
+  border: 1px solid var(--border-bright);
+  border-left: 3px solid var(--mana-blue);
+  background: var(--bg-panel);
+  font-size: 9px;
+  color: var(--text-muted);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.genesis-sub-tabs { display: flex; gap: 4px; }
+.genesis-sub-tab { flex: 1 1 0; display: flex; min-width: 0; }
+.genesis-sub-tab-btn {
+  width: 100%;
+  padding: 8px 4px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.genesis-sub-tab.active .genesis-sub-tab-btn {
+  color: var(--neon);
+  border-color: var(--neon-dim);
+  background: rgba(0, 240, 255, 0.08);
+}
+.genesis-body { display: flex; flex-direction: column; gap: 10px; }
+
+.beasts-tab { display: flex; flex-direction: column; gap: 8px; }
+.beasts-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-panel);
+}
+.beasts-header-row { display: flex; flex-direction: column; gap: 2px; }
+.beasts-header-title { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--text); }
+.beasts-header-sub { font-size: 8px; letter-spacing: 0.6px; color: var(--text-muted); text-transform: uppercase; }
+.beasts-rank-filters { display: flex; flex-wrap: wrap; gap: 4px; }
+.rank-filter-chip { border: 1px solid var(--border-bright); background: var(--bg-panel); }
+.rank-filter-chip.active { border-color: var(--chip-color, var(--neon)); background: rgba(0, 240, 255, 0.06); }
+.rank-filter-btn {
+  padding: 5px 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.rank-filter-chip.active .rank-filter-btn { color: var(--chip-color, var(--neon)); }
+.beasts-sort-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.beasts-sort-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.sort-chip { border: 1px solid var(--border-bright); background: var(--bg-panel); }
+.sort-chip.active { border-color: var(--neon-dim); }
+.sort-chip-btn {
+  padding: 5px 7px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.sort-chip.active .sort-chip-btn { color: var(--neon); }
+.btn-auto-fuse {
+  padding: 6px 9px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.btn-auto-fuse:hover { color: var(--neon); border-color: var(--neon-dim); }
+.beasts-empty,
+.necro-roster-empty {
+  padding: 14px;
+  border: 1px dashed var(--border-bright);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+.beasts-empty-text,
+.necro-empty-text { line-height: 1.5; }
+.beast-card {
+  position: relative;
+  border: 1px solid var(--border-color, var(--border-bright));
+  background: var(--card-bg, var(--bg-panel));
+  overflow: hidden;
+}
+.beast-card.glow-border { box-shadow: 0 0 10px rgba(0, 240, 255, 0.12); }
+.beast-card-top-accent { height: 3px; background: var(--top-accent, var(--neon)); }
+.beast-card-body { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 8px 10px; }
+.beast-card-left { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.beast-card-name-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.beast-name { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; color: var(--text); }
+.beast-rank-badge {
+  padding: 1px 5px;
+  border: 1px solid var(--rank-color, var(--gold));
+  color: var(--rank-color, var(--gold));
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.beast-level-badge { padding: 1px 5px; border: 1px solid var(--border-bright); color: var(--text-muted); font-size: 8px; font-weight: 700; }
+.beast-trait-row { font-size: 8px; letter-spacing: 0.5px; color: var(--rank-color, var(--text-muted)); text-transform: uppercase; }
+.beast-stars-row { display: flex; align-items: center; gap: 3px; }
+.beast-xp-text { font-size: 8px; color: var(--text-muted); }
+.beast-card-right { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+.beast-dps { font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+.beast-hp { font-size: 8px; color: var(--text-muted); }
+.beast-salvage-value { font-size: 8px; font-weight: 700; }
+.five-star-cue,
+.ascension-cue {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.star-socket-row { display: flex; align-items: center; gap: 2px; }
+.star-socket { display: inline-block; width: 9px; height: 9px; font-size: 9px; line-height: 9px; color: var(--gold); }
+.beast-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+.salvage-mode-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.beast-actions button {
+  padding: 5px 8px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-deep);
+  color: var(--text);
+  font: inherit;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.beast-actions button:disabled { opacity: 0.4; cursor: default; }
+.btn-salvage-confirm { border-color: var(--danger) !important; color: var(--danger) !important; }
+.btn-merge-beasts { border-color: var(--gold-dim) !important; color: var(--gold) !important; }
+.btn-salvage-mode { border-color: var(--border-bright); }
+.beast-card .beast-actions { padding: 0 10px 8px; }
+
+.necro-tab,
+.necro-roster-header { display: flex; flex-direction: column; gap: 6px; }
+.necro-roster-header {
+  padding: 9px 10px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-panel);
+}
+.necro-title { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--text); text-transform: uppercase; }
+.necro-readouts { display: flex; flex-wrap: wrap; gap: 6px; }
+.necro-readout {
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-deep);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--mana-blue);
+  text-transform: uppercase;
+}
+.necro-minion-card,
+.necro-ritual-card,
+.necro-rituals-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-panel);
+}
+.necro-minion-card { flex-direction: row; align-items: center; justify-content: space-between; }
+.necro-minion-left { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.necro-minion-name { font-size: 10px; font-weight: 700; color: var(--text); letter-spacing: 0.5px; }
+.necro-minion-meta { font-size: 8px; color: var(--text-muted); }
+.necro-minion-dps { font-size: 9px; font-weight: 700; color: var(--success); }
+.btn-necro-summon,
+.btn-necro-max {
+  padding: 5px 8px;
+  border: 1px solid var(--mana-blue);
+  background: rgba(68, 136, 255, 0.1);
+  color: var(--mana-blue);
+  font: inherit;
+  font-size: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.btn-necro-summon:disabled,
+.btn-necro-max:disabled { opacity: 0.4; cursor: default; }
+.necro-minion-ritual { display: flex; flex-direction: column; gap: 4px; }
+.necro-rituals-list { display: flex; flex-direction: column; gap: 6px; }
+.necro-ritual-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.necro-ritual-left { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.necro-ritual-name { font-size: 10px; font-weight: 700; color: var(--text); letter-spacing: 0.5px; }
+.necro-ritual-desc { font-size: 8px; color: var(--text-muted); line-height: 1.4; }
+.necro-ritual-cost { font-size: 8px; font-weight: 700; color: var(--bone); }
+.necro-batch-buttons { display: flex; flex-wrap: wrap; gap: 4px; }
+.necro-roster-empty { display: none; }
+.necro-roster-empty .necro-empty-card { padding: 0; }
+.necro-empty-card { padding: 12px; border: 1px dashed var(--border-bright); }
+
+.genesis-upg-section,
+.upgrades-tab { display: flex; flex-direction: column; gap: 6px; }
+.upg-list { display: flex; flex-direction: column; gap: 6px; }
+.upg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border: 1px solid var(--border-bright);
+  border-left: 3px solid var(--accent, var(--neon));
+  background: var(--bg-panel);
+}
+.upg-card-left { display: flex; flex-direction: column; gap: 2px; }
+.upg-name { font-size: 10px; font-weight: 700; letter-spacing: 0.6px; color: var(--text); }
+.upg-desc { font-size: 8px; line-height: 1.4; color: var(--text-muted); }
+.upg-rank-badge { font-size: 8px; font-weight: 700; letter-spacing: 0.5px; }
+.btn-enhance {
+  align-self: flex-start;
+  padding: 6px 10px;
+  border: 1px solid var(--accent, var(--neon));
+  background: rgba(0, 240, 255, 0.05);
+  color: var(--accent, var(--neon));
+  font: inherit;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.btn-enhance:disabled { opacity: 0.4; cursor: default; }
+
+/* ─── Arsenal dialogs / toolbar / worn cards ─── */
+.arsenal-toolbar { display: flex; flex-wrap: wrap; gap: 4px; }
+.toolbar-btn {
+  padding: 5px 8px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-panel);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.toolbar-btn:hover { color: var(--neon); border-color: var(--neon-dim); }
+.inspect-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: var(--bg-card, #1a1d24);
+  border: 1px solid var(--neon-dim);
+  border-top: 3px solid var(--neon);
+}
+.inspect-header { font-size: 12px; font-weight: 700; color: var(--text); }
+.inspect-tier { padding: 1px 5px; font-size: 9px; font-weight: 700; color: #06060e; background: var(--neon); align-self: flex-start; }
+.inspect-actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.inspect-btn {
+  min-height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--border-bright);
+  background: var(--bg-panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.inspect-btn.equip { border-color: var(--hp-green); color: var(--hp-green); }
+.inspect-btn.sell { border-color: var(--hp-red); color: var(--hp-red); }
+.inspect-btn.unequip { color: var(--text); }
+.inspect-empty { padding: 8px; border: 1px dashed var(--border-bright); color: var(--text-muted); font-size: 9px; }
+.inspect-stacks { display: flex; flex-direction: column; gap: 4px; }
+.inspect-stack { cursor: pointer; }
+.inspect-count, .inspect-name { font-size: 9px; }
+.compare-empty { padding: 8px; border: 1px dashed var(--border-bright); color: var(--text-muted); font-size: 9px; }
+.worn-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.worn-weapon-chip { cursor: pointer; }
+.arsenal-empty-card { padding: 12px; text-align: center; }
+.arsenal-empty-text { color: var(--text-muted); font-size: 10px; }
+.tile-btn-inspect { color: var(--neon); }
+.tile-btn-test, .tile-btn-use { color: var(--gold); }
+.arsenal-paperdoll { margin-bottom: 2px; }
+.arsenal-grid-section, .arsenal-main, .arsenal-view { display: flex; flex-direction: column; gap: 8px; }
+.arsenal-vitals-header { display: flex; flex-direction: column; gap: 2px; }
+.arsenal-vitals-dps { color: var(--neon); font-size: 10px; }
+.arsenal-vitals-gear { color: var(--gold); font-size: 10px; }
+.arsenal-loadout, .loadout-section { display: flex; flex-direction: column; gap: 6px; }
+.loadout-empty { padding: 8px; border: 1px dashed var(--border-bright); color: var(--text-muted); font-size: 9px; }
+.arsenal-rig-parts { display: flex; flex-direction: column; gap: 4px; }
+.rig-part { display: flex; align-items: center; gap: 6px; padding: 4px 6px; border: 1px solid var(--border); background: var(--bg-deep); }
+.part-name { flex: 1 1 auto; min-width: 0; font-size: 9px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.part-tier { font-size: 8px; color: var(--gold); }
+.focus-card { padding: 8px; border: 1px solid var(--border-bright); background: var(--bg-panel); }
+.arsenal-gear-strip { display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* ─── Small live gaps ─── */
+.slayer-list-title { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--neon); text-transform: uppercase; }
+.slayer-pity-label { font-size: 8px; letter-spacing: 0.4px; color: var(--text-muted); text-transform: uppercase; }
+.forge-automation-panel { display: flex; flex-direction: column; gap: 6px; padding: 9px 10px; border: 1px solid var(--border-bright); background: var(--bg-panel); }
+.merge-arrow, .smelt-arrow { color: var(--text-muted); font-size: 10px; text-align: center; }
+.alchemy-bulk-card, .alchemy-mastery { display: flex; flex-direction: column; gap: 6px; padding: 9px 10px; border: 1px solid var(--border-bright); background: var(--bg-panel); }
+.settings-daily-grid-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr)); gap: 5px; }
+.rollover { font-size: 8px; color: var(--text-muted); letter-spacing: 0.5px; text-transform: uppercase; }
+.dev-toggle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 5px; }
+.offline-loot-log-text { font-size: 9px; color: var(--text-muted); line-height: 1.4; overflow-wrap: anywhere; }
+.section-empty { padding: 16px; border: 1px dashed var(--border-bright); text-align: center; font-size: 10px; opacity: 0.8; }
+.combat-stage-progress { display: flex; flex-direction: column; gap: 3px; }
+.boot-panel-diagnostics, .boot-panel-identify { display: flex; flex-direction: column; gap: 4px; }
+.forge-top-section { margin-bottom: 8px; }
+
+/* ─── Shared fallbacks for ported components (used when composed) ─── */
+.section-chrome { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid var(--border-bright); background: var(--bg-panel); }
+.section-badge { padding: 1px 5px; border: 1px solid var(--border-bright); font-size: 8px; font-weight: 700; color: var(--neon); }
+.scifi-upgrade-card { display: flex; flex-direction: column; gap: 6px; padding: 9px; border: 1px solid var(--border-bright); background: var(--bg-panel); }
+.scifi-upgrade-btn { align-self: flex-start; padding: 6px 10px; border: 1px solid var(--neon-dim); background: rgba(0, 240, 255, 0.06); color: var(--neon); font: inherit; font-size: 8px; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+.roster-row { display: flex; align-items: center; gap: 6px; padding: 5px 7px; border: 1px solid var(--border); background: var(--bg-deep); font-size: 9px; }
+.roster-stars { color: var(--gold); font-size: 9px; }
+.analysis-card, .bench-card { display: flex; flex-direction: column; gap: 5px; padding: 9px; border: 1px solid var(--border-bright); background: var(--bg-panel); }
+.calendar-card, .growth-card, .ladder-card, .ritual-card { display: flex; flex-direction: column; gap: 5px; padding: 9px; border: 1px solid var(--border-bright); background: var(--bg-panel); }
+.calendar-day { min-width: 24px; padding: 3px 4px; border: 1px solid var(--border); background: var(--bg-deep); text-align: center; font-size: 8px; }
+.upgrade-entry { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 7px; border: 1px solid var(--border); background: var(--bg-deep); font-size: 9px; }
+.bulk-available, .bulk-total { font-size: 8px; color: var(--text-muted); }
+.bulk-buy { padding: 5px 9px; border: 1px solid var(--neon-dim); background: rgba(0, 240, 255, 0.06); color: var(--neon); font: inherit; font-size: 8px; font-weight: 700; cursor: pointer; }
+.modal-dialog { padding: 12px; border: 1px solid var(--border-bright); background: var(--bg-panel); }
+.floor-controls-card { display: flex; flex-direction: column; gap: 6px; padding: 9px; border: 1px solid var(--border-bright); background: var(--bg-panel); }
+.splash-diorama-canvas { display: block; width: 100%; height: 100%; }
+.asset-sprite { display: inline-block; max-width: 100%; image-rendering: pixelated; }
+.tier-stars { color: var(--gold); font-size: 9px; letter-spacing: 0.5px; }
+.stage-control-bar { display: flex; gap: 5px; }
+.settings-daily-grid-row .daily-day-cell { min-height: 34px; }
+.settings-chapter-tab-label { pointer-events: none; }
+.genesis-sub-tab-btn, .harvest-activity-btn, .rank-filter-btn, .sort-chip-btn { -webkit-tap-highlight-color: transparent; }

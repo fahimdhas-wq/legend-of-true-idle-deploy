@@ -1,0 +1,375 @@
+/* dev.css — scoped styling for the additive HTML dev panel. */
+
+.dev-panel-root {
+  --dev-gap: 4px;
+  color: var(--sui-text-primary);
+  font-family: inherit;
+}
+
+.dev-trigger {
+  position: fixed;
+  right: 16px;
+  bottom: 68px;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 4px 6px;
+  color: var(--sui-credits);
+  background: rgba(11, 12, 15, 0.9);
+  border: 1px solid color-mix(in srgb, var(--sui-credits) 85%, transparent);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.dev-trigger-glyph {
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 11px;
+}
+
+.dev-trigger-label {
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 10px;
+}
+
+.dev-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  padding: 0;
+  border: 0;
+  background: var(--sui-scrim);
+  cursor: pointer;
+}
+
+.dev-overlay {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 1201;
+  display: flex;
+  flex-direction: column;
+  width: 96vw;
+  max-width: 940px;
+  height: 92vh;
+  max-height: 92vh;
+  padding: 20px;
+  overflow: hidden;
+  background: var(--sui-base);
+  border: 1px solid var(--sui-credits);
+  border-radius: 0;
+  transform: translate(-50%, -50%);
+}
+
+.dev-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.dev-title {
+  color: var(--sui-credits);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.dev-subtitle {
+  color: var(--sui-text-secondary);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.dev-close {
+  width: 44px;
+  height: 44px;
+  color: var(--sui-text-primary);
+  background: var(--sui-overlay);
+  border: 1px solid var(--sui-credits);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.dev-section-title {
+  margin: 8px 0 4px;
+  color: var(--sui-chrome);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.dev-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 1px 0;
+  padding: 5px 10px;
+  background: var(--sui-base);
+  border: 1px solid var(--sui-border);
+}
+
+.dev-readout-label {
+  flex: 0 0 auto;
+  color: var(--sui-text-secondary);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.dev-readout-value {
+  overflow: hidden;
+  color: var(--sui-text-primary);
+  font-size: 10px;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dev-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 4px;
+  overflow-y: auto;
+}
+
+.dev-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--dev-grid-cols, 2), minmax(0, 1fr));
+  gap: var(--dev-gap);
+}
+
+.dev-three-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--dev-gap);
+}
+
+.dev-btn,
+.dev-small-btn,
+.dev-choice {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--dev-accent, var(--sui-text-primary));
+  text-align: center;
+  background: color-mix(in srgb, var(--dev-accent, var(--sui-text-primary)) 15%, transparent);
+  border: 1px solid var(--dev-accent, var(--sui-border));
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.dev-action-btn {
+  min-height: 42px;
+  background: color-mix(in srgb, var(--dev-accent, var(--sui-text-primary)) 13%, transparent);
+}
+
+.dev-btn:hover,
+.dev-small-btn:hover,
+.dev-choice:hover {
+  filter: brightness(1.15);
+}
+
+.dev-btn-active,
+.dev-choice-active {
+  background: color-mix(in srgb, var(--dev-accent, var(--sui-credits)) 28%, transparent);
+  box-shadow: inset 0 0 0 1px var(--dev-accent, var(--sui-credits));
+}
+
+.dev-small-btn {
+  width: 56px;
+  min-height: 36px;
+  padding: 3px 5px;
+}
+
+.dev-choice-row {
+  display: grid;
+  grid-template-columns: repeat(var(--dev-choice-cols, 3), minmax(0, 1fr));
+  gap: 3px;
+}
+
+.dev-tab-nav {
+  margin: 4px 0 8px;
+}
+
+.dev-tab-rail {
+  display: flex;
+  gap: 3px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+}
+
+.dev-tab-rail .dev-choice {
+  flex: 0 0 82px;
+  min-height: 36px;
+  color: var(--sui-text-secondary);
+}
+
+.dev-tab-rail .dev-choice-active {
+  color: var(--sui-credits);
+}
+
+.dev-currency-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dev-currency-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--sui-overlay);
+  border: 1px solid var(--sui-border);
+}
+
+.dev-currency-name {
+  flex: 1;
+  color: var(--sui-text-secondary);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.dev-currency-value {
+  min-width: 72px;
+  color: var(--sui-credits);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.dev-currency-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.dev-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 6px 8px;
+  color: var(--sui-text-secondary);
+  background: var(--sui-overlay);
+  border: 1px solid var(--sui-border);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.dev-toggle-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.dev-toggle-state {
+  font-size: 9px;
+  letter-spacing: 0.05em;
+}
+
+.dev-toggle-on {
+  color: var(--sui-success);
+  background: rgba(52, 211, 153, 0.14);
+  border-color: var(--sui-success);
+}
+
+.dev-note {
+  margin: 2px 0 6px;
+  color: var(--sui-text-secondary);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.dev-quick-commands {
+  display: flex;
+  gap: 4px;
+  padding-bottom: 6px;
+  overflow-x: auto;
+}
+
+.dev-quick-commands .dev-action-btn {
+  flex: 0 0 auto;
+  min-height: 32px;
+  white-space: nowrap;
+}
+
+.dev-command-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 6px;
+}
+
+.dev-command-label {
+  color: var(--sui-text-secondary);
+  font-size: 10px;
+}
+
+.dev-command-input {
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 10px;
+  color: var(--sui-text-primary);
+  font-family: inherit;
+  font-size: 13px;
+  background: var(--sui-base);
+  border: 1px solid var(--sui-border);
+}
+
+.dev-command-output {
+  margin: 4px 0 8px;
+  padding: 10px;
+  overflow-x: auto;
+  color: var(--sui-text-primary);
+  font-family: inherit;
+  font-size: 11px;
+  white-space: pre-wrap;
+  background: var(--sui-base);
+  border: 1px solid var(--sui-border);
+}
+
+@media (max-width: 620px) {
+  .dev-overlay {
+    width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    padding: 12px;
+    border: 0;
+  }
+
+  .dev-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dev-readout {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .dev-readout-value {
+    white-space: normal;
+  }
+
+  .dev-currency-row {
+    flex-wrap: wrap;
+  }
+
+  .dev-currency-buttons {
+    width: 100%;
+  }
+}

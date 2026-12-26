@@ -7,6 +7,12 @@ export const ANY_HOSTILE = "Any Hostile";
 export const KILL_COUNTS = [5, 7, 11, 25, 50, 111, 333, 777, 1111];
 export const REROLL_CHARGES_PER_COMPLETION = 1;
 export const MAX_TASKS = 10;
+/** Kotlin SlayerState.MAX_REROLL_CHARGES — banked free rerolls cap. */
+export const MAX_REROLL_CHARGES = 5;
+/** Kotlin SlayerState.REROLL_PITY — rerolls without special spoils before a guaranteed drop. */
+export const REROLL_PITY = 3;
+/** Kotlin SlayerAutomationSettings.SLOT_INHERIT — slot uses the global target. */
+export const SLOT_INHERIT = -1;
 
 export function killCountPool(tierRank: number): number[] {
   if (tierRank >= 24) return [333, 777, 1111];

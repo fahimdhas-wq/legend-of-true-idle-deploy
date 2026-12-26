@@ -1,0 +1,82 @@
+import { GameState } from "../model/GameState";
+import { Engine } from "../engine/Engine";
+import { ForgeSection, ForgeCategory } from "./screens/ForgeScreen";
+export interface ForgeScreenState {
+    activeSection: ForgeSection;
+    activeCategory: ForgeCategory;
+    selectedBracket: string;
+    selectedTierOrdinal: number;
+}
+export declare class GameUI {
+    private container;
+    private engine;
+    private activeTab;
+    private statsSection;
+    private celebrationSignature;
+    private celebrationTimer;
+    private devPanelOpen;
+    private devPanelTab;
+    private devPanelQty;
+    private devPanelCommandLine;
+    private devPanelConfirmReset;
+    private sandboxSummaryCache;
+    constructor(engine: Engine);
+    render(state: GameState): void;
+    private shellFrameHTML;
+    private bootScreenHTML;
+    private tabBodyHTML;
+    private genesisTabHTML;
+    private onGenesisSubTab;
+    private onGenesisRankFilter;
+    private onGenesisBeastSort;
+    private onGenesisSelectBeast;
+    private onGenesisToggleSalvage;
+    private onGenesisSelectAllSalvage;
+    private onGenesisConfirmSalvage;
+    private bonesFor;
+    private goldFor;
+    private onGenesisMerge;
+    private onGenesisAutoFuse;
+    private onGenesisSummon;
+    private onGenesisBatchSummon;
+    private onGenesisUpgrade;
+    private bindShellTabs;
+    private settingsDialog;
+    private onForgeUpgradeDiscipline;
+    private onHarvestUpgradeDiscipline;
+    private onForgeCraftEquipment;
+    private bindEvents;
+    /** Talent panel events — mirrors the callback block ClassScreen passes to TalentScreen. */
+    private bindTalentEvents;
+    /** Alchemy panel events — mirrors the callback block ClassScreen passes to AlchemyScreen. */
+    private bindAlchemyEvents;
+    /** Slayer panel events — mirrors the callback block ClassScreen passes to SlayerScreen. */
+    private bindSlayerEvents;
+    private setActiveTab;
+    private engineReplaceState;
+    private combatTabHTML;
+    private trainingTabHTML;
+    private classTabHTML;
+    private harvestTabHTML;
+    private forgeTabHTML;
+    private statsTabHTML;
+    private inventoryTabHTML;
+    private settingsTabHTML;
+    onSettingsExportSave(): void;
+    onSettingsImportSave(): void;
+    onSettingsResetGame(): void;
+    onSettingsQuestPeriodChange(period: string): void;
+    onSettingsClaimAchievement(id: string): void;
+    onSettingsClaimAllAchievements(): void;
+    private formatSandboxSummary;
+    private refreshSandboxSummaryFromStore;
+    private sandboxSummary;
+    private saveSandboxNow;
+    private enterSandbox;
+    private exitSandbox;
+    private copyNormalSaveIntoSandbox;
+    private deleteSandbox;
+    private bindDevPanel;
+    private handleDevAction;
+    private topBarHTML;
+}

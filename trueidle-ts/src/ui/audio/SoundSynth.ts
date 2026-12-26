@@ -37,7 +37,7 @@ function clampIndex(i: number, lastIndex: number): number {
   return Math.max(0, Math.min(lastIndex, i));
 }
 
-const SynthVoices = {
+export const SynthVoices = {
   sweepClick(opts: {
     durationSec: number; startFreq: number; endFreq: number;
     harmonicMix: number; noiseMix: number; noiseDecay: number; seed: number;
@@ -133,7 +133,7 @@ const SynthVoices = {
   },
 };
 
-const SynthCraft = {
+export const SynthCraft = {
   harvestPluck(seed: number): number[] {
     const n = Math.round(SAMPLE_RATE * 0.068);
     const out: number[] = new Array(n);
@@ -376,7 +376,7 @@ const SynthCraft = {
   },
 };
 
-const SynthSkills = {
+export const SynthSkills = {
   skillBerserk(seed: number): number[] {
     const n = Math.round(SAMPLE_RATE * 0.175);
     const out: number[] = new Array(n);
@@ -552,7 +552,7 @@ const SynthSkills = {
   },
 };
 
-const SynthArsenal = {
+export const SynthArsenal = {
   mergeGear(seed: number): number[] {
     const n = Math.round(SAMPLE_RATE * 0.125);
     const out: number[] = new Array(n);
@@ -704,7 +704,7 @@ const SynthArsenal = {
   },
 };
 
-const SynthShell = {
+export const SynthShell = {
   render(effect: SoundEffectTag): number[] | null {
     switch (effect) {
       case "NAV_COMBAT": return SynthVoices.sweepClick({ durationSec: 0.052, startFreq: 520, endFreq: 780, harmonicMix: 0.2, noiseMix: 0.06, noiseDecay: 22, seed: 101 });
@@ -728,7 +728,7 @@ const SynthShell = {
   },
 };
 
-const SynthCombat = {
+export const SynthCombat = {
   weaponSlash(freq: number, dur: number, seed: number, isDagger: boolean): number[] {
     const n = Math.round(SAMPLE_RATE * dur);
     const out: number[] = new Array(n);
@@ -934,4 +934,4 @@ export function soundSynthHasRecipe(effect: SoundEffectTag): boolean {
   return soundSynthRenderRaw(effect) != null;
 }
 
-export { SynthVoices, SynthShell, SynthCombat, SynthCraft, SynthSkills, SynthArsenal };
+// SynthVoices / SynthShell / SynthCombat / SynthCraft / SynthSkills / SynthArsenal are declared above with `export const`.

@@ -1,0 +1,54 @@
+Slayer port plan — COMPLETE
+- Goal: add a presentation-parity Slayer screen in trueidle-ts and wire it into GameUI. DONE.
+- Sources read:
+  - kotlin-reference/ui/screens/SlayerScreen.kt
+  - kotlin-reference/ui/screens/slayer/SlayerTaskCard.kt
+  - kotlin-reference/ui/screens/slayer/SlayerAutomationSection.kt
+  - kotlin-reference/ui/screens/slayer/SlayerSpendingSection.kt
+  - kotlin-reference/ui/screens/slayer/SlayerAutomationControls.kt
+  - kotlin-reference/core/SlayerMath.kt
+  - kotlin-reference/core/TierConfig.kt (colour ramp)
+  - kotlin-reference/core/PaletteMath.kt (HSL + contrast)
+  - kotlin-reference/model/CombatState.kt (SlayerState)
+  - kotlin-reference/engine/SlayerSystem.kt
+- TS files added:
+  - trueidle-ts/src/ui/screens/SlayerScreen.ts
+  - trueidle-ts/src/ui/screens/slayer/SlayerAutomationControls.ts
+  - trueidle-ts/src/ui/screens/slayer/SlayerAutomationSection.ts
+  - trueidle-ts/src/ui/screens/slayer/SlayerSpendingSection.ts
+  - trueidle-ts/src/ui/screens/slayer/SlayerTaskCard.ts
+- TS files extended:
+  - trueidle-ts/src/core/SlayerMath.ts — MAX_REROLL_CHARGES, REROLL_PITY, SLOT_INHERIT
+  - trueidle-ts/src/core/TierConfig.ts — full ARGB colour ramp + colorOf/colorAt/colorForOrdinal/colorHex
+  - trueidle-ts/src/model/GameState.ts — named SlayerAutomationStrategy union
+  - trueidle-ts/src/engine/Engine.ts — setSlayerGlobalTarget(rank)
+  - trueidle-ts/src/ui/screens/ClassScreen.ts — SLAYER branch renders slayerHTML
+  - trueidle-ts/src/ui/GameUI.ts — SLAYER panel wiring, module UI drafts, all event bindings
+  - trueidle-ts/src/style.css — full .slayer-* stylesheet block
+- Screen regions ported (same order as Kotlin):
+  - banner: SLAYER / Contracts / active count + strategy / PTS readout
+  - experience card: SLAYER EXPERIENCE xp bar with LVL tag
+  - automation card: command center + strategy + targets
+  - spending card: toggles + advanced budget/interval steppers
+  - reroll card: free charges / next roll / paid streak / spoils pity bar
+  - contracts list: one SlayerTaskCard per task
+  - mastery card: bonus points / credit bonus / next bonus level
+  - points card: accredited slayer points badge
+- Event bindings added in GameUI.bindSlayerEvents:
+  - strategy select, tier draft steppers, set quick-hunt / global target, clear global
+  - apply all / clear per-slot overrides, per-slot steppers + reset
+  - auto-reroll / spend-gold / auto-complete-diamonds toggles (diamond confirm dialog)
+  - budget + interval steppers, advanced toggle, start/stop automation
+  - reroll contract, complete with diamonds
+- Gates run after the port:
+  - `npx tsc --noEmit` — PASS
+  - `npm run build` — PASS (89 modules)
+  - `npx tsc -p tsconfig.verify.json && node .verify-dist/test_vectors.js` — PASS (305 checks)
+
+## Remaining port work (next priorities)
+
+- Alchemy screen (kotlin-reference/ui/screens/AlchemyScreen.kt, 601 lines) — no TS screen yet; UI class section is an empty panel.
+- Talent screen (kotlin-reference/ui/screens/TalentScreen.kt, 534 lines + TalentDial.kt) — no TS screen yet; TALENTS section is an empty panel.
+- Settings sub-tabs (SettingsShared.kt etc.) — TS SettingsScreen is a single partial screen.
+- Arsenal UI sub-components.
+- Combat sub-screens.

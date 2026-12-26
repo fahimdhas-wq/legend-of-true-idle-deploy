@@ -1,0 +1,55 @@
+import { Beast, BeastTamingState, NecromancyState, Minion, Monster, GameState } from "../model/GameState";
+export interface Derived {
+    str: number;
+    intVal: number;
+    vit: number;
+    luck: number;
+    atkSpeed: number;
+    maxHp: number;
+    maxShield: number;
+    maxMana: number;
+    weaponDmg: number;
+    armorDef: number;
+    lootChance: number;
+    tameChance: number;
+    smiteBonus: number;
+    ringBonus: number;
+    dmgMultiplier: number;
+    critChance: number;
+    critDamage: number;
+    xpGain: number;
+    physicalDamage: number;
+    gearScore: number;
+    healthRegen: number;
+    shieldRegen: number;
+    manaRegen: number;
+    damageReduction: number;
+    lifesteal: number;
+    healBoost: number;
+    struggleAtkBonus: number;
+}
+export declare const ARMOR_K = 100;
+export declare function mitigation(armor: number): number;
+export declare function heroDps(d: Derived): number;
+export declare function critMultiplier(critChance: number, critDamage: number): number;
+export declare function heroHitDamage(d: Derived): number;
+export declare function beastDps(b: Beast): number;
+export declare function ferocityMultiplier(b: BeastTamingState): number;
+export declare function beastDpsTaming(b: BeastTamingState): number;
+export declare function minionDps(m: Minion): number;
+export declare function graveMomentum(n: NecromancyState): number;
+export declare function armyDps(n: NecromancyState): number;
+export declare function supportMultiplier(s: GameState): number;
+export declare function totalDps(s: GameState, d: Derived): number;
+export declare function totalDpsLite(beasts: BeastTamingState, necro: NecromancyState, supportOverclock: boolean, heroDpsValue: number): number;
+export declare function playerPower(d: Derived, totalDps: number): number;
+export declare function playerPowerState(s: GameState, d: Derived): number;
+export declare function aegisReduction(essence: {
+    aegisActive: boolean;
+    upgrades: {
+        id: string;
+        rank: number;
+    }[];
+}): number;
+export declare function minionSoakReduction(soak: number, rank: number): number;
+export declare function incomingPerSec(m: Monster, d: Derived, aegisReduction?: number): number;

@@ -22,10 +22,11 @@ function clampPct(pct: number): number {
 }
 
 export function audioEngineEffectiveAmplitude(state: AudioEngineState): number {
+  // Kotlin AudioEngine: celebrationsEnabled only mutes SoundEffect.CELEBRATION.
+  // Regular effects still play when celebration sounds are off.
   const master = clampPct(state.masterPct);
   const sfx = clampPct(state.sfxPct);
   if (!state.enabled) return 0;
-  if (!state.celebrations) return 0;
   return master * sfx;
 }
 
@@ -58,6 +59,10 @@ export function audioEngineSetMix(
 
 const SAMPLE_RATE = 32000;
 let audioCtx: AudioContext | null = null;
+const renderedPcm = new Map<SoundEffectTag, Float32Array>();
+const audioBufferCache = new WeakMap<AudioContext, Map<SoundEffectTag, AudioBuffer>>();
+const lastPlayedAt = new Map<SoundEffectTag, number>();
+const MIN_REPLAY_MS = 25;
 
 function ensureContext(): AudioContext {
   if (!audioCtx) {
@@ -80,15 +85,34 @@ export function playSound(
   const amplitude = audioEngineEffectiveAmplitude(state);
   if (amplitude <= 0) return;
 
-  const buffer = soundSynthRenderBuffer(effect);
-  if (!buffer) return;
+  const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+  const prev = lastPlayedAt.get(effect) ?? 0;
+  if (now - prev < MIN_REPLAY_MS) return;
+  lastPlayedAt.set(effect, now);
+
+  let pcm = renderedPcm.get(effect);
+  if (!pcm) {
+    const rendered = soundSynthRenderBuffer(effect);
+    if (!rendered) return;
+    pcm = rendered;
+    renderedPcm.set(effect, pcm);
+  }
 
   try {
     const ctx = ensureContext();
+    let buffers = audioBufferCache.get(ctx);
+    if (!buffers) {
+      buffers = new Map();
+      audioBufferCache.set(ctx, buffers);
+    }
+    let audioBuffer = buffers.get(effect);
+    if (!audioBuffer) {
+      audioBuffer = ctx.createBuffer(1, pcm.length, SAMPLE_RATE);
+      audioBuffer.getChannelData(0).set(pcm);
+      buffers.set(effect, audioBuffer);
+    }
     const source = ctx.createBufferSource();
-    const absBuffer = ctx.createBuffer(1, buffer.length, SAMPLE_RATE);
-    absBuffer.getChannelData(0).set(buffer);
-    source.buffer = absBuffer;
+    source.buffer = audioBuffer;
     const gain = ctx.createGain();
     gain.gain.value = amplitude;
     source.connect(gain);

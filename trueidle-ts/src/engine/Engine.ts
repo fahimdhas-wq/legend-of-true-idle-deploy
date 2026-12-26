@@ -1,22 +1,14 @@
 // ─── TrueIdle Engine (TypeScript) — game loop + tick ───
 
-import {
-  GameState, PlayerState, Monster, NecromancyState, BeastTamingState,
-  HarvestState, ArmoryState, EssenceState, SlayerState, TalentState,
-  LifetimeStats, InventoryItem, ActiveBuff, PotionSettings, LogEntry,
-  TrainingNode, DisciplineUpgrade, AutomationSettings, DisplaySettings,
-  DevSettings, SaveMeta, QuestState, QuestPeriodState, QuestEntryState,
-  QuestCounters, LootItem, OfflineLoot, Achievement, Plot, MiningVein,
-  ForgeState, CraftCelebration, DailyLoginState, SlayerTask, SlayerAutomationSettings
-} from "../model/GameState";
+import { GameState, Monster, EssenceState, SlayerState, InventoryItem, ActiveBuff, TrainingNode, DisciplineUpgrade, AutomationSettings, QuestEntryState, QuestCounters, OfflineLoot, Achievement, CraftCelebration, SlayerTask, SlayerAutomationSettings } from "../model/GameState";
 
 import { totalDps, totalDpsLite, heroDps, heroHitDamage, mitigation, incomingPerSec, playerPower, aegisReduction, minionSoakReduction } from "../core/CombatMath";
 import { combatSpeedSanitize } from "../core/CombatSpeed";
 import { derivedStats } from "../core/DerivedStats";
 import * as xpCurves from "../core/XpCurves";
 import { saturatingAdd, saturatingMultiply, saturatingAddNonNegative, saturatingAddNonNegativeInt } from "../core/SaturatingMath";
-import { generateMonsterForStage, playerXpReq, creditMultiplier } from "../core/Balance";
-import { floorOf, encounterCode, tierOf, positionOf } from "../core/StageHierarchy";
+import { generateMonsterForStage, playerXpReq } from "../core/Balance";
+import { floorOf, tierOf, positionOf } from "../core/StageHierarchy";
 import * as forging from "../core/ForgingCatalog";
 import * as harvestXp from "../core/HarvestXp";
 import * as questCatalog from "../core/QuestCatalog";
@@ -67,11 +59,11 @@ export class Engine {
     this.state.slayer.currentTask = this.state.slayer.tasks[0] ?? this.state.slayer.currentTask;
   }
 
-  private createDefaultState(): GameState {
+  createDefaultState(): GameState {
     return {
       meta: { savedWallMs: 0, savedElapsedMs: 0, bootCount: 0, nextId: 100, playerName: "Hero", hasCompletedBootSequence: false },
       lifetime: { totalKills: 0, oresMined: 0, herbsHarvested: 0, beastsTamed: 0, forged: 0, brewed: 0, defeats: 0, playTimeSeconds: 0, slayerMissions: 0, rerolls: 0, diamondsSpent: 0 },
-      player: { lvl: 1, xp: 0, gold: 100, diamonds: 0, hp: 100, shield: 25, mana: 50, stageIndex: 1, maxStageIndex: 1, killsInStage: 0, autoAdvance: true, recoverLeft: 0, failuresInRow: 0, activeWeaponSlot: "Blade", combatSpeed: 1 },
+      player: { lvl: 1, xp: 0, gold: 100, diamonds: 0, hp: 100, shield: 25, mana: 50, stageIndex: 1, maxStageIndex: 1, currentFloor: 1, killsInStage: 0, autoAdvance: true, recoverLeft: 0, failuresInRow: 0, activeWeaponSlot: "Blade", combatSpeed: 1 },
       monster: { name: "Cave Rat", lvl: 1, hp: 82.5, maxHp: 82.5, shield: 0, maxShield: 0, damage: 10.5, armor: 1.5, tag: "Normal", isBoss: false, goldReward: 5, xpReward: 15, killsRequired: 10 },
       beasts: { lvl: 1, xp: 0, beasts: [{ id: "beast_1", name: "Dusk Wolf", rank: 1, stars: 1, lvl: 1, xp: 0, dps: 6, hp: 50, maxHp: 50, trait: "Pack Hunter", element: "Physical" }], upgrades: defaultBeastUpgrades() },
       necro: { lvl: 1, xp: 0, boneEssence: 20, army: [{ id: "minion_1", type: "Skeleton", count: 2, lvl: 1, xp: 0, dps: 5, soak: 10 }], upgrades: defaultNecroUpgrades() },
@@ -185,7 +177,7 @@ export class Engine {
     }
     if (this.forgeCraftCooldown <= 0 && this.state.forge.autoCraft) {
       this.forgeCraftCooldown = 5.0;
-      this.craftTierSetTick();
+              this.craftTierSet(this.state.forge.autoCraftTier);
     }
 
     this.tickSlayerAutomation(dt);
@@ -511,6 +503,8 @@ export class Engine {
 
     const newMonster = generateMonsterForStage(destination, playerPower(d, totalDps(this.state, d)));
     this.state.monster = newMonster;
+    // Kotlin advanceStage sets the respawn gap after every kill.
+    this.respawnLeft = balance.RESPAWN_GAP_SECONDS;
 
     this.addLog("gain", `HOSTILE NEUTRALIZED: ${monster.name.toUpperCase()} (+${goldGained} CR, +${xpGained} XP)`);
     if (this.state.automation.autoMergeBeasts) this.autoMergeBeasts();
@@ -713,8 +707,8 @@ export class Engine {
   }
 
   /** Kotlin CraftingSystem.craftTierSet: one recipe per equipment group at the chosen tier. */
-  private craftTierSetTick() {
-    const clampedTier = Math.max(1, Math.min(tierConfig.size(), this.state.forge.autoCraftTier));
+  private craftTierSetInternal(tier: number): { completed: boolean } {
+    const clampedTier = Math.max(1, Math.min(tierConfig.size(), tier));
     const usagePct = this.state.automation.craftMaterialUsagePct;
     const recycleRank = this.state.armory.upgrades.find(u => u.id === "resource_saving")?.rank ?? 0;
     const chosen: content.ForgeRecipe[] = [];
@@ -740,7 +734,7 @@ export class Engine {
     const tierId = tierConfig.forOrdinal(clampedTier).id;
     if (chosen.length === 0) {
       this.addLog("system", `AUTO-FORGE FAILED: Insufficient bars to craft ${tierId} set.`);
-      return;
+      return { completed: false };
     }
     let celebration: CraftCelebration | null = null;
     chosen.forEach((recipe, index) => {
@@ -772,6 +766,7 @@ export class Engine {
     if (celebration) this.state.pendingCraftCelebration = celebration;
     this.addLog("gain", `AUTO-FORGE COMPLETE: Fabricated ${chosen.length}/${content.GROUPS.length} ${tierId} set items.`);
     if (this.state.automation.autoEquipBestGear) this.autoEquipBestGear(false);
+    return { completed: true };
   }
 
   /**
@@ -1055,7 +1050,7 @@ export class Engine {
   }
 
   /** Kotlin QuestSystem.claim: pays gold and diamonds; repeated quests slide their own baseline. */
-  claimQuest(periodName: "daily" | "weekly" | "monthly" | "repeated", questId: string): { ok: boolean; gold: number; diamonds: number; faith: number; talentPoints: number } {
+  claimQuest(questId: string): { ok: boolean; gold: number; diamonds: number; faith: number; talentPoints: number } {
     const def = questCatalog.byId(questId);
     const fail = { ok: false, gold: 0, diamonds: 0, faith: 0, talentPoints: 0 };
     if (!def) return fail;
@@ -1070,7 +1065,7 @@ export class Engine {
       entry.isMet = entry.progress >= def.target;
       entry.isClaimed = false;
     } else {
-      const key = periodName === "weekly" ? "weekly" : periodName === "monthly" ? "monthly" : "daily";
+      const key = def.period === "WEEKLY" ? "weekly" : def.period === "MONTHLY" ? "monthly" : "daily";
       const period = this.state.quests[key];
       const entry = period.quests.find(q => q.id === questId);
       if (!entry || entry.isClaimed || entry.progress < def.target) return fail;
@@ -1084,11 +1079,11 @@ export class Engine {
     return { ok: true, gold: def.rewardGold, diamonds: def.rewardDiamonds, faith: 0, talentPoints: 0 };
   }
 
-  claimAllQuests(periodName: "daily" | "weekly" | "monthly" | "repeated"): number {
+  claimAllQuests(periodName: string): number {
     const period = periodName === "weekly" ? "WEEKLY" : periodName === "monthly" ? "MONTHLY" : periodName === "repeated" ? "REPEATED" : "DAILY";
     let claimed = 0;
     for (const def of questCatalog.forPeriod(period)) {
-      if (this.claimQuest(periodName, def.id).ok) claimed++;
+      if (this.claimQuest(def.id).ok) claimed++;
     }
     return claimed;
   }
@@ -1127,7 +1122,7 @@ export class Engine {
   ];
 
   /** Kotlin AchievementSystem.evaluate: recomputes progress from live counters (not logs). */
-  private evaluateAchievements() {
+  private evaluateAchievements(force = false) {
     evaluateAchievementProgress(this.state);
   }
 
@@ -1956,6 +1951,10 @@ export class Engine {
     this.state.pendingOfflineLoot = null;
   }
 
+  dismissOfflineLoot() {
+    this.state.pendingOfflineLoot = null;
+  }
+
   private applyOfflineLoot(loot: OfflineLoot) {
     const finalStage = Math.max(1, Math.min(100000, loot.finalStage));
     const d = derivedStats(this.state);
@@ -2277,7 +2276,7 @@ export class Engine {
     }
   }
 
-  private startSmelting(batches: number, reservePct: number = 0) {
+  startSmelting(batches: number, reservePct: number = 0) {
     const upgrades = this.state.forge.smeltingUpgrades;
     const ore = this.state.forge.selectedOre;
     for (let i = 0; i < batches; i++) {
@@ -2386,9 +2385,14 @@ export class Engine {
   setAutoSmelt(enabled: boolean) { this.state.forge.autoSmelt = enabled; }
   setAutoMerge(enabled: boolean) { this.state.forge.autoMerge = enabled; }
   setAutoCraft(enabled: boolean) { this.state.forge.autoCraft = enabled; }
-  setAutoCraftTier(tier: number) { this.state.forge.autoCraftTier = Math.max(1, Math.min(tierConfig.size(), tier)); }
+      setAutoCraftTier(tier: number) { this.state.forge.autoCraftTier = Math.max(1, Math.min(tierConfig.size(), tier)); }
+    craftTierSet(tier: number): boolean {
+      const outcome = this.craftTierSetInternal(tier);
+      if (outcome.completed) this.evaluateAchievements(true);
+      return outcome.completed;
+    }
   setAutoBarUsage(pct: number) { this.state.automation.autoBarUsagePct = Math.max(0, Math.min(100, pct)); }
-  craftTierSet() { this.craftTierSetTick(); }
+
   dismissCraftCelebration() { this.state.pendingCraftCelebration = null; }
 
   maxMerges(tier: number, reservePct = 0): number {
@@ -2778,6 +2782,10 @@ export class Engine {
     this.updateSlayerAutomation(s => ({ ...s, quickHuntTargetRank: rank }));
   }
 
+  setSlayerGlobalTarget(rank: number): void {
+    this.updateSlayerAutomation(s => ({ ...s, globalTargetRank: rank }));
+  }
+
   setSlayerSlotTarget(index: number, rank: number): void {
     this.updateSlayerAutomation(s => {
       const slots = s.slotTargetRanks.slice();
@@ -3054,6 +3062,13 @@ export class Engine {
   devClaimAllAchievements(): void { this.state = devTools.claimAllAchievements(this.state); }
 
   devSetSlayerLevel(level: number): void { this.state = devTools.setSlayerLevel(this.state, level); }
+
+  /** Kotlin SandboxSeed.kt tail: fill the slayer board and point currentTask at slot 1. */
+  devEnsureSlayerTasks(): void {
+    const tasks = this.ensureSlayerTasks(this.state.slayer.tasks);
+    this.state.slayer.tasks = tasks;
+    this.state.slayer.currentTask = tasks[0] ?? this.state.slayer.currentTask;
+  }
 
   devCompleteAllSlayerTasks(): void {
     for (let i = 0; i < slayerMath.MAX_TASKS; i++) {

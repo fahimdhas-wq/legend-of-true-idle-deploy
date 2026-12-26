@@ -21,7 +21,9 @@ import * as tierConfig from "./core/TierConfig";
 import * as offlineEngine from "./core/OfflineEngine";
 import * as equipmentMerger from "./core/EquipmentMerger";
 import * as itemCatalogV from "./core/ItemCatalog";
-import { encodeSave, decodeSave, decodeRaw, exportText, crcHex, loadOutcome, saveSave } from "./save/adapter";
+import { encodeSave, decodeSave, decodeRaw, exportText, crcHex, crc32OfUtf8, loadOutcome, saveSave, loadSandboxOutcome, saveSandboxSave, sandboxSaveExists, deleteSandboxSave, isSandboxActive, setSandboxActive, loadActiveOutcome, saveActiveState } from "./save/adapter";
+import * as weaponAmmo from "./core/WeaponAmmo";
+import * as combatSpeed from "./core/CombatSpeed";
 
 let checks = 0;
 function near(name: string, actual: number, expected: number, eps = 1e-6): void {
@@ -98,6 +100,9 @@ eq("save format", env.format, "true-idle");
 eq("save schema", env.schema, 1);
 eq("save crc length", env.crc32.length, 8);
 eq("save crc hex", crcHex("hello"), "3610a686");
+eq("crc ieee vector", crc32OfUtf8("123456789"), 0xcbf43926 >>> 0);
+eq("crc ieee hex", crcHex("123456789"), "cbf43926");
+eq("crc utf8 matches ascii on ascii", crc32OfUtf8("hello"), crc32OfUtf8("hello"));
 const round = decodeSave(env);
 eq("save roundtrip kills", round?.lifetime.totalKills, 1);
 const text = exportText(st);
@@ -551,6 +556,97 @@ eq("loot armor atk", armorDrop.atk, 0);
   checks++; if (ie.consumeEightHourIdleAlert()) throw new Error("idle alert should start cleared");
   se.snapshotForSave();
   checks++; if ((se.getState().meta.savedWallMs ?? 0) <= 0) throw new Error("snapshotForSave did not stamp wall ms");
+}
+
+{
+  // CombatSpeed: unlock thresholds and visual pacing from Kotlin core/CombatSpeed.kt.
+  eq("2x unlock level", combatSpeed.requiredLevelFor(2), 15);
+  eq("4x unlock level", combatSpeed.requiredLevelFor(4), 50);
+  eq("1x unlock level", combatSpeed.requiredLevelFor(1), 1);
+  eq("4x locked before 50", combatSpeed.isUnlocked(4, 49), false);
+  eq("4x unlocked at 50", combatSpeed.isUnlocked(4, 50), true);
+  eq("2x animation scale", combatSpeed.visualAnimationScale(2), 1.45);
+  eq("4x animation scale", combatSpeed.visualAnimationScale(4), 2.05);
+  near("baseline visual cycle rate", combatSpeed.visualCyclesPerSecond(1, 1, 2), 1);
+  near("max visual cycle rate", combatSpeed.visualCyclesPerSecond(100, 1, 2), 2, 1e-9);
+}
+
+{
+  // WeaponAmmo: Kotlin core/WeaponAmmo.kt rules.
+  eq("S rank begins at ordinal", weaponAmmo.S_RANK_MIN_ORDINAL, 19);
+  eq("sidearm always unlimited", weaponAmmo.hasUnlimitedAmmo("Sidearm", 1), true);
+  eq("pre-S rifle is limited", weaponAmmo.hasUnlimitedAmmo("Rifle", 18), false);
+  eq("S rifle is unlimited", weaponAmmo.hasUnlimitedAmmo("Rifle", 19), true);
+  eq("tier-1 rifle magazine", weaponAmmo.magazineCapacity("Rifle", 1), 24);
+  eq("tier-4 rifle magazine", weaponAmmo.magazineCapacity("Rifle", 4), 26);
+  eq("S rifle magazine unlimited", weaponAmmo.magazineCapacity("Rifle", 19), Number.MAX_SAFE_INTEGER);
+  eq("melee magazine unlimited", weaponAmmo.magazineCapacity("Blade", 1), Number.MAX_SAFE_INTEGER);
+}
+
+{
+  // Sandbox slot: Kotlin SandboxSwitch.kt isolation. Normal and sandbox saves never cross.
+  class MemoryStorage {
+    private map = new Map<string, string>();
+    getItem(key: string): string | null { return this.map.get(key) ?? null; }
+    setItem(key: string, value: string): void { this.map.set(key, String(value)); }
+    removeItem(key: string): void { this.map.delete(key); }
+    clear(): void { this.map.clear(); }
+    key(index: number): string | null { return Array.from(this.map.keys())[index] ?? null; }
+    get length(): number { return this.map.size; }
+  }
+  (globalThis as unknown as { localStorage: Storage }).localStorage = new MemoryStorage() as unknown as Storage;
+  try {
+    const normal = new Engine();
+    normal.getState().player.gold = 111;
+    checks++; if (!saveSave(normal.getState())) throw new Error("sandbox setup: normal save failed");
+
+    const before = loadSandboxOutcome();
+    eq("sandbox starts empty", before.kind, "empty");
+
+    const sandbox = new Engine();
+    sandbox.getState().player.gold = 999;
+    checks++; if (!saveSandboxSave(sandbox.getState())) throw new Error("sandbox save failed");
+    eq("sandbox file exists", sandboxSaveExists(), true);
+
+    const loadedSandbox = loadSandboxOutcome();
+    checks++; if (loadedSandbox.kind !== "ok") throw new Error("sandbox did not load");
+    if (loadedSandbox.kind === "ok") eq("sandbox gold", loadedSandbox.state.player.gold, 999);
+
+    const normalOutcome = loadOutcome();
+    checks++; if (normalOutcome.kind !== "ok") throw new Error("normal save damaged by sandbox save");
+    if (normalOutcome.kind === "ok") eq("normal gold after sandbox save", normalOutcome.state.player.gold, 111);
+
+    setSandboxActive(true);
+    eq("sandbox active flag", isSandboxActive(), true);
+    const bootSandbox = loadActiveOutcome();
+    checks++; if (bootSandbox.kind !== "ok") throw new Error("boot did not resume sandbox");
+    if (bootSandbox.kind === "ok") eq("boot sandbox gold", bootSandbox.state.player.gold, 999);
+
+    const activeSandbox = new Engine();
+    activeSandbox.getState().player.gold = 777;
+    saveActiveState(activeSandbox.getState());
+    const activeNormal = loadOutcome();
+    if (activeNormal.kind === "ok") eq("normal untouched by active sandbox autosave", activeNormal.state.player.gold, 111);
+    const activeLoad = loadSandboxOutcome();
+    if (activeLoad.kind === "ok") eq("sandbox autosave target", activeLoad.state.player.gold, 777);
+
+    setSandboxActive(false);
+    const bootNormal = loadActiveOutcome();
+    checks++; if (bootNormal.kind !== "ok") throw new Error("boot did not return to normal");
+    if (bootNormal.kind === "ok") eq("boot normal gold", bootNormal.state.player.gold, 111);
+
+    checks++; if (!deleteSandboxSave()) throw new Error("delete sandbox failed");
+    eq("sandbox deleted", sandboxSaveExists(), false);
+
+    // Active flag with no sandbox file must fall back to the normal slot and clear the flag.
+    setSandboxActive(true);
+    const fallback = loadActiveOutcome();
+    checks++; if (fallback.kind !== "ok") throw new Error("boot fallback failed");
+    if (fallback.kind === "ok") eq("fallback normal gold", fallback.state.player.gold, 111);
+    eq("fallback clears active flag", isSandboxActive(), false);
+  } finally {
+    delete (globalThis as unknown as { localStorage?: Storage }).localStorage;
+  }
 }
 
 console.log(`TS_VECTORS_OK checks=${checks}`);

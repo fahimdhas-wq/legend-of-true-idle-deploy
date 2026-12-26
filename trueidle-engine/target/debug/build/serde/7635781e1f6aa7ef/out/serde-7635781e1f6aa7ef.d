@@ -1,0 +1,14 @@
+D:\noob21-wegame\trueidle-engine\target\debug\build\serde/7635781e1f6aa7ef\out\serde-7635781e1f6aa7ef.d: D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs D:\noob21-wegame\trueidle-engine\target\debug\build\serde/7231528373aa802b\out/private.rs
+
+D:\noob21-wegame\trueidle-engine\target\debug\build\serde/7635781e1f6aa7ef\out\libserde-7635781e1f6aa7ef.rlib: D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs D:\noob21-wegame\trueidle-engine\target\debug\build\serde/7231528373aa802b\out/private.rs
+
+D:\noob21-wegame\trueidle-engine\target\debug\build\serde/7635781e1f6aa7ef\out\libserde-7635781e1f6aa7ef.rmeta: D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs D:\noob21-wegame\trueidle-engine\target\debug\build\serde/7231528373aa802b\out/private.rs
+
+D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\lib.rs:
+D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\integer128.rs:
+D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\mod.rs:
+D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\de.rs:
+D:\htmlbase\.toolchain\cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.230\src\private\ser.rs:
+D:\noob21-wegame\trueidle-engine\target\debug\build\serde/7231528373aa802b\out/private.rs:
+
+# env-dep:OUT_DIR=D:\\noob21-wegame\\trueidle-engine\\target\\debug\\build\\serde/7231528373aa802b\\out

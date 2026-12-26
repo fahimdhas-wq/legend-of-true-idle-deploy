@@ -1,17 +1,7 @@
 // core/Balance.ts — game balance constants + monster generation
 
-import { Monster, Tier } from "../model/GameState";
-import {
-  floorOf,
-  ENCOUNTERS_PER_FLOOR,
-  ENCOUNTERS_MAX,
-  sectorOf,
-  zoneOf,
-  encounterOf,
-  tierOf,
-  depthOf,
-  positionOf,
-} from "./StageHierarchy";
+import { Monster } from "../model/GameState";
+import { ENCOUNTERS_PER_FLOOR, ENCOUNTERS_MAX, tierOf, depthOf, positionOf } from "./StageHierarchy";
 import {
   classXpReq, playerXpReq, slayerXpReq,
   farmingClassXp, farmingSkillXp, miningClassXp, miningSkillXp, talentProficiency,

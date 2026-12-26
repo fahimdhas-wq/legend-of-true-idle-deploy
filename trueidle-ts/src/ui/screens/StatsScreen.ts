@@ -1,8 +1,9 @@
-import { colors, spacing, type } from "../theme";
+import { colors } from "../theme";
+import { calendarCardHTML } from "../components/SectionCalendarCards";
 import { panelHTML, PANEL_CLASS } from "../components/Panel";
-import { gaugeHTML, GAUGE_CLASS } from "../components/Gauge";
-import { segmentedTabsHTML, bindSegmentedTabs, SegOption } from "../components/SegmentedTabs";
-import { fmtShort, fmt } from "../../core/format";
+
+import { segmentedTabsHTML, bindSegmentedTabs } from "../components/SegmentedTabs";
+import { fmtShort } from "../../core/format";
 import { GameState } from "../../model/GameState";
 import { derivedStats } from "../../core/DerivedStats";
 import * as combatMath from "../../core/CombatMath";
@@ -50,10 +51,11 @@ export function statsScreenBody(state: GameState): string {
         </div>
       </div>
     </div>
+  ${calendarCardHTML({days:[{day:1,claimed:true,rewardLabel:"10",current:false}] as any,accent:colors.chrome})}
   `;
 }
 
-function statsStatSection(state: GameState, d: ReturnType<typeof derivedStats>, trueDps: number): string {
+export function statsStatSection(state: GameState, d: ReturnType<typeof derivedStats>, trueDps: number): string {
   const rows = [
     { label: "HERO DPS", value: fmtShort(d.physicalDamage), color: colors.hp },
     { label: "TOTAL DPS", value: fmtShort(trueDps), color: colors.chrome },
@@ -83,7 +85,7 @@ function statsStatSection(state: GameState, d: ReturnType<typeof derivedStats>, 
   );
 }
 
-function statsArmourySection(state: GameState, d: ReturnType<typeof derivedStats>): string {
+export function statsArmourySection(state: GameState, d: ReturnType<typeof derivedStats>): string {
   const rows = [
     { label: "WEAPON DMG", value: fmtShort(d.weaponDmg), color: colors.credits },
     { label: "ARMOR DEF", value: fmtShort(d.armorDef), color: colors.shield },
@@ -112,7 +114,7 @@ function statsArmourySection(state: GameState, d: ReturnType<typeof derivedStats
 }
 
 export function bindStatsTabs(container: HTMLElement | null): void {
-  bindSegmentedTabs(container, (id) => {
+  bindSegmentedTabs(container, (id: string) => {
     const section = container?.querySelector<HTMLElement>(".stats-sections");
     if (!section) return;
     section.querySelectorAll<HTMLElement>(".stats-section").forEach((el) => {

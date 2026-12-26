@@ -1,0 +1,41 @@
+import { GameState } from "../../model/GameState";
+import "./forge.css";
+export type ForgeSection = "SMELTING" | "MERGING" | "EQUIPMENT";
+export type ForgeCategory = "ALL" | "RIFLE" | "SIDEARM" | "BLADE" | "HEAD" | "BODY" | "ARMS" | "LEGS" | "SUPPORT";
+export interface ForgeScreenProps {
+    state: GameState;
+    activeSection: ForgeSection;
+    activeCategory: ForgeCategory;
+    selectedBracket: string;
+    selectedTierOrdinal: number;
+    autoBarUsagePct: number;
+    onSelectSection: (section: ForgeSection) => void;
+    onSelectCategory: (category: ForgeCategory) => void;
+    onSelectBracket: (bracket: string) => void;
+    onSelectTierOrdinal: (ordinal: number) => void;
+    onStartSmelting: (count: number) => void;
+    onSelectSmeltOre: (ore: string) => void;
+    onMergeBars: (tier: number, qty: number) => void;
+    onBuyForgeUpgrade: (id: string) => void;
+    onToggleAutoSmelt: () => void;
+    onToggleAutoMerge: () => void;
+    onToggleAutoCraft: () => void;
+    onSetAutoCraftTier: (tier: number) => void;
+    onSetAutoBarUsage: (pct: number) => void;
+    onCraftEquipment: (slot: string, tier: number, bar: string, name: string, qty: number) => void;
+    onUpgradeDiscipline: (cat: string, id: string) => void;
+    onCraftHighest: () => void;
+}
+export declare function tierBracketOf(name: string): {
+    name: string;
+    startOrdinal: number;
+    endOrdinal: number;
+} | null;
+export declare function forgeScreenHTML(props: ForgeScreenProps): string;
+export declare function tabHTML(label: string, active: boolean): string;
+export declare function smeltingContent(state: GameState, onSelectSmeltOre: (ore: string) => void, onStartSmelting: (count: number) => void, onBuyForgeUpgrade: (id: string) => void, onToggleAutoSmelt: () => void, onToggleAutoMerge: () => void, onToggleAutoCraft: () => void, onSetAutoCraftTier: (tier: number) => void, autoBarUsagePct: number, onSetAutoBarUsage: (pct: number) => void): string;
+export declare function mergingContent(state: GameState, onMergeBars: (tier: number, qty: number) => void, onBuyForgeUpgrade: (id: string) => void, onToggleAutoMerge: () => void, autoBarUsagePct: number, onSetAutoBarUsage: (pct: number) => void): string;
+export declare function equipmentContent(state: GameState, activeCategory: ForgeCategory, selectedBracket: string, selectedTierOrdinal: number, onSelectCategory: (category: ForgeCategory) => void, onSelectBracket: (bracket: string) => void, onSelectTierOrdinal: (ordinal: number) => void, onCraftEquipment: (slot: string, tier: number, bar: string, name: string, qty: number) => void, onUpgradeDiscipline: (cat: string, id: string) => void, onCraftHighest: () => void): string;
+export declare function categoryTabHTML(key: ForgeCategory, label: string, active: boolean): string;
+export declare function tierSpectrumHTML(selectedBracket: string, selectedOrdinal: number, onSelectTierOrdinal: (ordinal: number) => void): string;
+export declare function recipeCardHTML(recipe: any, state: GameState, onCraftEquipment: (slot: string, tier: number, bar: string, name: string, qty: number) => void): string;

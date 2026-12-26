@@ -1,0 +1,1 @@
+export { SynthArsenal } from "./SoundSynth";

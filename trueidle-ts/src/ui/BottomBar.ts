@@ -1,4 +1,4 @@
-import { colors, spacing, type } from "./theme";
+
 import { icons } from "./theme/icons";
 
 export interface BottomBarProps {
@@ -25,7 +25,7 @@ export const BottomBar = {
           data-tab="${tab.id}"
           title="${tab.label}"
         >
-          ${icons[tab.icon as keyof typeof icons]}<span>${tab.label}</span>
+          ${tab.icon}<span>${tab.label}</span>
         </button>`
       )
       .join("");
@@ -35,7 +35,6 @@ export const BottomBar = {
         <div class="tab-row">
           ${tabButtons}
         </div>
-        <div class="tab-content" id="tabContent"></div>
       </div>
     `;
   },

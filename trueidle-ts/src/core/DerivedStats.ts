@@ -4,6 +4,7 @@ import { GameState } from "../model/GameState";
 import { baseAttack, baseDefense, baseVit, isWeapon, isArmorOrNode } from "./ContentCatalog";
 import { critMultiplier } from "./CombatMath";
 import * as caps from "./TrainingCaps";
+import { strugglePowerMultiplier } from "./TalentMath";
 
 export interface Derived {
   str: number;
@@ -129,7 +130,7 @@ export function derivedStats(s: GameState): Derived {
   const atkStep = Math.max(1, s.talent.struggleAtkThreshold);
   const shieldStep = Math.max(1, s.talent.struggleShieldThreshold);
   const survivalUnlocked = allMaxed;
-  const strugglePower = (rank: number) => 1.0 + 0.5 * rank;
+  const strugglePower = (rank: number) => strugglePowerMultiplier(rank);
   const struggleHp = survivalUnlocked ? (struggleDamage / hpStep) * 5.0 * strugglePower(struggleHpRank) : 0.0;
   const struggleDef = survivalUnlocked ? (struggleDamage / defStep) * 1.0 * strugglePower(struggleDefRank) : 0.0;
   const struggleMana = survivalUnlocked ? (struggleDamage / manaStep) * 3.0 * strugglePower(struggleManaRank) : 0.0;

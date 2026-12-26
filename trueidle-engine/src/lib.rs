@@ -11,7 +11,3 @@ pub mod core;
 pub mod engine;
 pub mod save_contract;
 pub mod migrations;
-
-// Re-exports for FFI / wasm consumers
-pub use model::GameState;
-pub use engine::game_engine::GameEngine;

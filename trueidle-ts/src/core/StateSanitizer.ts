@@ -1,7 +1,8 @@
 // core/StateSanitizer.ts — TS port of Kotlin engine/StateSanitizer sanitize().
 // Clamps save-loaded values back into legal ranges so hand-edited or legacy saves behave.
 
-import type { GameState, InventoryItem, TrainingNode } from "../model/GameState";
+
+import { GameState, TrainingNode } from "../model/GameState";
 import { killsRequiredFor, MINION_CAP, BEAST_CAP, RECOVERY_SECONDS, generateMonsterForStage } from "./Balance";
 import { combatSpeedSanitize as sanitizeCombatSpeed } from "./CombatSpeed";
 import * as content from "./ContentCatalog";

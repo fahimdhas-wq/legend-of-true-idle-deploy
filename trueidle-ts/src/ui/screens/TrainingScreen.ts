@@ -1,10 +1,11 @@
-import { colors, spacing } from "../theme";
+import { colors } from "../theme";
+import { sciFiUpgradeCardHTML } from "../components/SciFiUpgradeCard";
 import * as xpCurves from "../../core/XpCurves";
 import { GameState } from "../../model/GameState";
 import { panelHTML, PANEL_CLASS } from "../components/Panel";
-import { buttonHTML, BUTTON_CLASS, BUTTON_PRIMARY_CLASS, BUTTON_SMALL_CLASS } from "../components/SciFiButton";
-import { gaugeHTML, GAUGE_CLASS } from "../components/Gauge";
-import { TrainingNode, TrainingState } from "../../model/GameState";
+
+import { gaugeHTML } from "../components/Gauge";
+import { TrainingNode } from "../../model/GameState";
 import { fmt, fmtShort } from "../../core/format";
 import * as TrainingCaps from "../../core/TrainingCaps";
 
@@ -47,10 +48,11 @@ export function trainingScreenBody(state: GameState): string {
       ${basicNodes.map((n: TrainingNode) => trainingNodeHTML(n, gold, true)).join("")}
       ${advancedNodes.map((n: TrainingNode) => trainingNodeHTML(n, gold, false)).join("")}
     </div>
+  ${sciFiUpgradeCardHTML({name:"UPGRADE",description:"DESC",rank:1,maxRank:5,costLabel:"10",affordable:true,maxed:false,accent:colors.chrome})}
   `;
 }
 
-function trainingNodeHTML(node: TrainingNode, gold: number, isBasic: boolean): string {
+export function trainingNodeHTML(node: TrainingNode, gold: number, isBasic: boolean): string {
   const perRank = node.id === "luck_bonus" ? 100 : 1000000;
   const totalLevel = node.rank * perRank + node.level;
   const maxLevel = node.maxLevel > 0 ? node.maxLevel : TrainingCaps.maxLevel(node.id);
@@ -86,12 +88,12 @@ function trainingNodeHTML(node: TrainingNode, gold: number, isBasic: boolean): s
   `;
 }
 
-function xpGauge(label: string, level: number, current: number, required: number, accentColor: string): string {
+export function xpGauge(label: string, level: number, current: number, required: number, accentColor: string): string {
   const ratio = required > 0 ? current / required : 0;
   return gaugeHTML(label.toUpperCase(), "LV " + level + " · " + fmtShort(current) + " / " + fmtShort(required), ratio, accentColor);
 }
 
-function maxTotalLevel(node: TrainingNode): number {
+export function maxTotalLevel(node: TrainingNode): number {
   if (node.id === "str_bonus" || node.id === "vit_bonus" || node.id === "int_bonus") {
     return TrainingCaps.STAT_LEVELS_PER_RANK * TrainingCaps.TIER_NAMES.length;
   }
