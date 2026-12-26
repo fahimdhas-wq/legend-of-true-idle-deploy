@@ -1,22 +1,24 @@
-import { colors, spacing, type } from "../theme";
-import { icons } from "../theme/icons";
-import { gaugeHTML, GAUGE_CLASS } from "../components/Gauge";
+import { colors, spacing } from "../theme";
+import { gaugeHTML } from "../components/Gauge";
 import { panelHTML, PANEL_CLASS } from "../components/Panel";
-import { buttonHTML, BUTTON_CLASS, BUTTON_PRIMARY_CLASS, BUTTON_SMALL_CLASS } from "../components/SciFiButton";
-import { clashBannerHTML, CLASH_BANNER_CLASS } from "../components/ClashBanner";
-import { progressionBannerHTML, ProgressionPosition, PROGRESSION_BANNER_CLASS } from "../components/ProgressionBanner";
+import { clashBannerHTML } from "../components/ClashBanner";
+import { progressionBannerHTML, ProgressionPosition } from "../components/ProgressionBanner";
 import { supportModuleHTML, SupportGroup } from "../components/SupportModule";
+import { logViewHTML } from "../components/LogView";
+import { combatTelemetryCardHTML, combatTelemetryFromState } from "../components/CombatTelemetryCard";
 import * as stageFn from "../../core/StageHierarchy";
 import { derivedStats } from "../../core/DerivedStats";
 import { fmt, fmtShort } from "../../core/format";
 import * as combatMath from "../../core/CombatMath";
 import * as xpCurves from "../../core/XpCurves";
-import * as balanceMod from "../../core/Balance";
 import { GameCaps } from "../../core/GameCaps";
-import { BeastTierPreset, rankWord } from "../../core/BeastTierPreset";
+import { rankWord } from "../../core/BeastTierPreset";
 import { GameState } from "../../model/GameState";
+import { combatTalentCardHTML } from "./combat/CombatTalentDeck";
+import { combatStageEncounterCardHTML } from "./combat/CombatStageReadouts";
+import { combatStageCombatSpeedCardHTML } from "./combat/CombatStageActions";
+import { battleStageCanvasHTML } from "../stage/BattleStageCanvas";
 
-const balance = balanceMod as any;
 
 export function combatShellHTML(s: GameState, topBarPart: string, tabContentPart: string): string {
   return `
@@ -30,7 +32,14 @@ export function combatShellHTML(s: GameState, topBarPart: string, tabContentPart
   `;
 }
 
-function combatScreenBody(s: GameState): string {
+export interface CombatScreenOptions {
+  logFilter?: string;
+  logSearch?: string;
+  logCopyFeedback?: string;
+  jumpSection?: string;
+}
+
+export function combatScreenBody(s: GameState, logOptions: CombatScreenOptions = {}): string {
   const d = derivedStats(s);
   const m = s.monster;
   const colorsLocal = colors;
@@ -41,6 +50,9 @@ function combatScreenBody(s: GameState): string {
 
   const totalDps = combatMath.totalDps(s, d);
   const mitigation = combatMath.mitigation(m.armor);
+  const soakRank = s.necro.upgrades.find((u) => u.id === "necro_soak")?.rank ?? 0;
+  const soakTotal = s.necro.army.reduce((acc, minion) => acc + minion.soak * minion.count, 0);
+  const soakReduction = combatMath.minionSoakReduction(soakTotal, soakRank);
   const effDps = totalDps * mitigation;
   const incomingRate = combatMath.incomingPerSec(m, d, combatMath.aegisReduction(s.essence));
   const dpsOutText = fmtShort(effDps) + " DPS";
@@ -114,6 +126,68 @@ function combatScreenBody(s: GameState): string {
   const armorVit = equippedArmorVit(equippedMap);
 
   const potionCounts = potionCountsFromInventory(s.inventory);
+  const activeTalents = s.talent.activeTalents.filter((t) => t.type !== "PASSIVE_STRUGGLE");
+  const slayerTask = s.slayer.currentTask;
+  const killsRequired = Math.max(1, m.killsRequired);
+  const packPct = s.player.killsInStage / killsRequired;
+  const stageCard = `
+    ${panelHTML(
+      "STAGE CONTROL",
+      colors.chrome,
+      "STAGE " + String(s.player.stageIndex).padStart(2, "0"),
+      `
+        <div class="stage-card">
+          <button class="btn" data-combat-nav="-1" ${s.player.stageIndex <= 1 ? "disabled" : ""}>◀ PREV</button>
+          <div class="stage-card-readout">
+            <div class="stage-card-stage">SECTOR ${stageFn.sectorOf(s.player.stageIndex)} · STAGE ${s.player.stageIndex}</div>
+            <div class="stage-card-meta">${m.isBoss ? "BOSS" : "HOSTILE"} · ${m.name} · LVL ${m.lvl}</div>
+            <div class="stage-card-meta">STAGE ${s.player.stageIndex} / ${s.player.maxStageIndex} · ${s.player.autoAdvance ? "AUTO ARMED" : "AUTO HOLD"}</div>
+            ${gaugeHTML("PACK " + s.player.killsInStage + " / " + killsRequired + " HOSTILES", "", packPct, colors.chrome)}
+          </div>
+          <button class="btn primary" data-combat-nav="1">NEXT ▶</button>
+        </div>
+        <div class="stage-card-actions">
+          <button class="btn" data-combat-open-map>JUMP MAP</button>
+          <button class="btn ${s.player.autoAdvance ? "primary" : ""}" data-combat-auto>${s.player.autoAdvance ? "AUTO ON" : "AUTO OFF"}</button>
+        </div>
+      `,
+      PANEL_CLASS
+    )}
+  `;
+  const talentQuickBar = combatTalentCardHTML({
+    talents: activeTalents,
+    mana: s.player.mana,
+    maxMana: d.maxMana,
+    recovering: s.player.recoverLeft > 0,
+  });
+  const slayerCard = `
+    ${panelHTML(
+      "SLAYER CONTRACT",
+      colors.hp,
+      slayerTask ? "LV " + s.slayer.lvl : "NO CONTRACT",
+      slayerTask
+        ? `
+          <div class="slayer-contract">
+            <div class="slayer-contract-name">${slayerTask.targetName}</div>
+            <div class="slayer-contract-meta">${slayerTask.currentKills} / ${slayerTask.requiredKills} KILLS · ${slayerTask.tier}</div>
+            <div class="slayer-contract-meta">REWARD ${fmtShort(slayerTask.rewardGold)} CR · ${slayerTask.rewardPoints} SP</div>
+            <button class="btn" data-combat-open-slayer>OPEN SLAYER</button>
+          </div>
+        `
+        : `<div class="support-empty">NO ACTIVE SLAYER CONTRACT.</div><button class="btn" data-combat-open-slayer>OPEN SLAYER</button>`,
+      PANEL_CLASS
+    )}
+  `;
+  const telemetryCard = combatTelemetryCardHTML({
+    telemetry: combatTelemetryFromState(s, d),
+  });
+  const logCard = logViewHTML({
+    logs: s.logs,
+    currentFilter: logOptions.logFilter,
+    searchQuery: logOptions.logSearch,
+    playTimeSeconds: s.lifetime.playTimeSeconds,
+    copyFeedback: logOptions.logCopyFeedback,
+  });
 
   return `
     ${panelHTML(
@@ -128,17 +202,30 @@ function combatScreenBody(s: GameState): string {
       `,
       PANEL_CLASS
     )}
+    <div class="combat-jump-bar" role="tablist" aria-label="Combat sections">
+      ${(["stage", "loadout", "squad", "telemetry"] as const).map((key) => `
+        <button class="combat-jump-pill ${(logOptions.jumpSection ?? "stage") === key ? "active" : ""}" data-combat-jump="${key}" role="tab" aria-selected="${(logOptions.jumpSection ?? "stage") === key}">
+          ${{ stage: "STAGE", loadout: "LOADOUT", squad: "SQUAD", telemetry: "TELEM" }[key]}
+        </button>`).join("")}
+    </div>
+    <span id="combat-section-stage" class="combat-anchor"></span>
+    ${battleStageCanvasHTML({ heightPx: 210 })}
+    ${stageCard}
     ${progressionBannerHTML(position, 10, "MAP", m.isBoss ? colors.enemyHp : colors.chrome)}
     ${clashBannerHTML(clashText, clashColor)}
     <div class="combat-pair">
       ${heroCardHTML(s, d, playerPct, shieldPct, manaPct, reqXp)}
-      ${enemyCardHTML(s, m, pct)}
+      ${combatStageEncounterCardHTML(s, mitigation, soakReduction)}
     </div>
+    ${s.activeBuffs.length > 0 ? `<div class="active-buff-strip">${s.activeBuffs.map(b => `<span class="active-buff-chip" title="${b.type}">${b.name} <b>${fmtShort(b.value)}</b> · ${Math.max(0, b.durationRemaining).toFixed(0)}s</span>`).join("")}</div>` : ""}
+    ${talentQuickBar}
+    ${combatStageCombatSpeedCardHTML(s.player.lvl, s.player.combatSpeed)}
+    <span id="combat-section-loadout" class="combat-anchor"></span>
     ${panelHTML(
       "WEAPON BATTERY · 3 SLOTS",
       colors.credits,
       "+" + fmtShort(weaponDmg) + " ATK",
-      weaponRowsHTML(equippedMap),
+      weaponRowsHTML(equippedMap, s.player.activeWeaponSlot),
       PANEL_CLASS
     )}
     ${panelHTML(
@@ -155,22 +242,21 @@ function combatScreenBody(s: GameState): string {
       potionPanelHTML(s, potionCounts),
       PANEL_CLASS
     )}
-    ${supportModuleHTML(beastsGroup, undeadGroup, "beast", "MANAGE SQUAD", "beast")}
+    <span id="combat-section-squad" class="combat-anchor"></span>
+    ${supportModuleHTML({ firstGroup: beastsGroup, secondGroup: undeadGroup, key: "beast", manageLabel: "MANAGE SQUAD", manageKey: "beast" })}
+    ${slayerCard}
+    <span id="combat-section-telemetry" class="combat-anchor"></span>
+    ${telemetryCard}
+    ${logCard}
     <div class="combat-controls">
-      ${buttonHTML("▲ ADVANCE", "primary")}
-      ${buttonHTML("▼ RETREAT", "default")}
-      ${buttonHTML(s.player.autoAdvance ? "AUTO ON" : "AUTO OFF", "default", s.player.autoAdvance || false)}
-      <div class="combat-speed-selector">
-        <span class="speed-label">COMBAT SPEED:</span>
-        <button class="speed-btn ${s.player.combatSpeed === 1 ? "active" : ""}" data-speed="1">1x</button>
-        <button class="speed-btn ${s.player.combatSpeed === 2 ? "active" : ""}" data-speed="2" ${s.player.lvl < 15 ? "disabled" : ""}>2x</button>
-        <button class="speed-btn ${s.player.combatSpeed === 4 ? "active" : ""}" data-speed="4" ${s.player.lvl < 50 ? "disabled" : ""}>4x</button>
-      </div>
+      <button class="btn primary" data-combat-nav="1" ${s.player.stageIndex >= s.player.maxStageIndex ? "disabled" : ""}>▲ ADVANCE</button>
+      <button class="btn" data-combat-nav="-1" ${s.player.stageIndex <= 1 ? "disabled" : ""}>▼ RETREAT</button>
+      <button class="btn ${s.player.autoAdvance ? "primary" : ""}" data-combat-auto>${s.player.autoAdvance ? "AUTO ON" : "AUTO OFF"}</button>
     </div>
   `;
 }
 
-function heroCardHTML(
+export function heroCardHTML(
   s: GameState,
   d: ReturnType<typeof derivedStats>,
   hpPct: number,
@@ -196,7 +282,7 @@ function heroCardHTML(
   `;
 }
 
-function enemyCardHTML(s: GameState, m: GameState["monster"], pct: number): string {
+export function enemyCardHTML(s: GameState, m: GameState["monster"], pct: number): string {
   return `
     <div class="panel enemy-card">
       <div class="panel-title-row">
@@ -220,14 +306,15 @@ function enemyCardHTML(s: GameState, m: GameState["monster"], pct: number): stri
   `;
 }
 
-function weaponRowsHTML(equippedMap: Record<string, GameState["inventory"][number]>): string {
+export function weaponRowsHTML(equippedMap: Record<string, GameState["inventory"][number]>, activeWeaponSlot: string): string {
   const weaponSlots = ["Rifle", "Blade", "Sidearm"];
   return weaponSlots
     .map((slot) => {
       const item = equippedMap[slot];
+      const active = item && activeWeaponSlot.toLowerCase() === slot.toLowerCase();
       return `
-        <div class="equip-row ${item ? "equipped" : ""}">
-          <span class="equip-slot-label">${slot}</span>
+        <div class="equip-row ${item ? "equipped" : ""} ${active ? "active" : ""}" data-combat-weapon="${slot}" role="button" tabindex="0">
+          <span class="equip-slot-label">${slot}${active ? " ◀ ACTIVE" : ""}</span>
           ${item ? `
             <span class="equip-item-name">${item.name}</span>
             <span class="equip-item-tier tier-${item.tier}">T${item.tier}</span>
@@ -239,7 +326,7 @@ function weaponRowsHTML(equippedMap: Record<string, GameState["inventory"][numbe
     .join("");
 }
 
-function armorRowsHTML(equippedMap: Record<string, GameState["inventory"][number]>): string {
+export function armorRowsHTML(equippedMap: Record<string, GameState["inventory"][number]>): string {
   const armorSlots = ["Vest", "Visor", "Grips", "Node I", "Node II"];
   return armorSlots
     .map((slot) => {
@@ -258,12 +345,30 @@ function armorRowsHTML(equippedMap: Record<string, GameState["inventory"][number
     .join("");
 }
 
-function potionPanelHTML(s: GameState, potionCounts: Record<string, number>): string {
+export function potionPanelHTML(s: GameState, potionCounts: Record<string, number>): string {
   const potions = s.inventory.filter((i) => i.category === "Potion");
+  const ps = s.potionSettings;
+  const hpName = ps.selectedHpPotion;
+  const mpName = ps.selectedMpPotion;
+  const hpCount = potionCounts[hpName] ?? 0;
+  const mpCount = potionCounts[mpName] ?? 0;
+  const quickControls = `
+    <div class="potion-quick">
+      <button class="btn" data-combat-potion-use="hp">USE HP · ${hpName} (x${hpCount})</button>
+      <button class="btn" data-combat-potion-use="mp">USE MP · ${mpName} (x${mpCount})</button>
+    </div>
+    <div class="potion-thresholds">
+      <span class="potion-threshold-label">HP AUTO @ ${ps.hpAutoThresholdPct}%</span>
+      ${[0, 25, 50, 75].map((v) => `<button class="btn tiny ${ps.hpAutoThresholdPct === v ? "primary" : ""}" data-combat-threshold="hp:${v}">${v === 0 ? "OFF" : v + "%"}</button>`).join("")}
+      <span class="potion-threshold-label">MP AUTO @ ${ps.mpAutoThresholdPct}%</span>
+      ${[0, 25, 50, 75].map((v) => `<button class="btn tiny ${ps.mpAutoThresholdPct === v ? "primary" : ""}" data-combat-threshold="mp:${v}">${v === 0 ? "OFF" : v + "%"}</button>`).join("")}
+    </div>
+  `;
   if (potions.length === 0) {
-    return `<div class="support-empty">NO POTIONS EQUIPPED.</div>`;
+    return `${quickControls}<div class="support-empty">NO POTIONS EQUIPPED.</div>`;
   }
   return `
+    ${quickControls}
     <div class="potion-list">
       ${potions
         .map((p) => {
@@ -273,6 +378,10 @@ function potionPanelHTML(s: GameState, potionCounts: Record<string, number>): st
               <span class="potion-name">${p.name}</span>
               <span class="potion-count">x${count}</span>
               <span class="potion-effect">${p.statDesc}</span>
+              <span class="potion-actions">
+                <button class="btn tiny ${hpName === p.name ? "primary" : ""}" data-combat-potion-select="hp" data-potion-name="${p.name}">HP</button>
+                <button class="btn tiny ${mpName === p.name ? "primary" : ""}" data-combat-potion-select="mp" data-potion-name="${p.name}">MP</button>
+              </span>
             </div>
           `;
         })
@@ -301,7 +410,7 @@ function equippedArmorSlotCount(equippedMap: Record<string, GameState["inventory
   return Object.keys(equippedMap).length;
 }
 
-function potionCountsFromInventory(
+export function potionCountsFromInventory(
   inventory: GameState["inventory"]
 ): Record<string, number> {
   const counts: Record<string, number> = {};
@@ -313,10 +422,38 @@ function potionCountsFromInventory(
   return counts;
 }
 
-function sectorName(stageIndex: number): string {
+export function sectorName(stageIndex: number): string {
   return "SECTOR " + stageFn.sectorOf(stageIndex);
 }
 
-function zoneName(stageIndex: number): string {
+export function zoneName(stageIndex: number): string {
   return "ZONE " + stageFn.zoneOf(stageIndex);
+}
+
+/** Floor selector overlay opened by the combat stage card's JUMP MAP button. */
+export function combatMapOverlayHTML(s: GameState): string {
+  const maxFloor = Math.max(1, stageFn.floorOf(Math.max(1, s.player.maxStageIndex)));
+  const currentFloor = s.player.currentFloor;
+  const floors = [];
+  for (let floor = 1; floor <= maxFloor; floor++) {
+    const start = stageFn.floorStart(floor);
+    floors.push(`
+      <button class="combat-map-floor ${floor === currentFloor ? "active" : ""}" data-combat-jump-to="${start}">
+        <span class="combat-map-floor-num">FLOOR ${String(floor).padStart(2, "0")}</span>
+        <span class="combat-map-floor-name">${stageFn.floorName(floor)}</span>
+      </button>
+    `);
+  }
+  return `
+    <div class="combat-map-overlay" role="dialog" aria-label="Floor map">
+      <div class="combat-map-panel">
+        <div class="combat-map-head">
+          <span class="combat-map-title">FLOOR MAP</span>
+          <span class="combat-map-meta">UNLOCKED THROUGH FLOOR ${String(maxFloor).padStart(2, "0")}</span>
+          <button class="btn" data-combat-close-map>CLOSE</button>
+        </div>
+        <div class="combat-map-grid">${floors.join("")}</div>
+      </div>
+    </div>
+  `;
 }

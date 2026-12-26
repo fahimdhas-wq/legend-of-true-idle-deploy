@@ -1,5 +1,4 @@
 // TierStars.ts — minimal stub for GenesisScreen
-// TODO: full component when UI work continues.
 
 export interface TierStarsProps {
   stars: number;
