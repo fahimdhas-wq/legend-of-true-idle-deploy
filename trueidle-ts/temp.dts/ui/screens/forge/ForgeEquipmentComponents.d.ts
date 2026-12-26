@@ -1,1 +1,0 @@
-export { recipeCardHTML } from "../ForgeScreen";

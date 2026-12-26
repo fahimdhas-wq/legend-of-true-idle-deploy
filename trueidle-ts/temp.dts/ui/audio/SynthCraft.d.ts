@@ -1,1 +1,0 @@
-export { SynthCraft } from "./SoundSynth";

@@ -1,1 +1,0 @@
-export { SynthShell } from "./SoundSynth";
