@@ -1822,3 +1822,93 @@
 }
 
 /* css-port-complete */
+
+.clash-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--clash-color, var(--sui-chrome));
+  background: color-mix(in srgb, var(--clash-color, var(--sui-chrome)) 14%, transparent);
+  color: var(--clash-color, var(--sui-chrome));
+  font-family: "Orbitron", "Rajdhani", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.clash-banner-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progression-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 1px solid var(--accent, var(--sui-chrome));
+  background: color-mix(in srgb, var(--accent, var(--sui-chrome)) 12%, transparent);
+}
+
+.progression-code {
+  color: var(--accent, var(--sui-chrome));
+  font-family: "Orbitron", "Rajdhani", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.progression-sector,
+.progression-zone {
+  color: var(--sui-text-secondary);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.progression-boss {
+  padding: 2px 6px;
+  border: 1px solid var(--sui-hp);
+  background: color-mix(in srgb, var(--sui-hp) 18%, transparent);
+  color: var(--sui-hp);
+  font-family: "Orbitron", "Rajdhani", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.section-chrome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--section-accent, var(--sui-chrome));
+  background: color-mix(in srgb, var(--section-accent, var(--sui-chrome)) 12%, transparent);
+}
+
+.section-badge {
+  padding: 2px 6px;
+  border: 1px solid var(--section-accent, var(--sui-chrome));
+  color: var(--section-accent, var(--sui-chrome));
+  font-family: "Orbitron", "Rajdhani", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.tier-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  color: var(--star-accent, var(--sui-chrome));
+  font-family: "Orbitron", "Rajdhani", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+}
