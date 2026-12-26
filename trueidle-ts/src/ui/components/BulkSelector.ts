@@ -20,6 +20,20 @@ export interface BulkSelectorProps {
   onSelectMode?: string; // data-action name for wiring
 }
 
+export function bulkSelectorButtonsHTML(
+  selected: string,
+  accent: string,
+  tagPrefix: string = "bulk",
+  options: readonly string[] = BULK_BATCH_OPTIONS,
+): string {
+  return options
+    .map((mode) => {
+      const filled = selected === mode;
+      return `<button class="bulk-mode ${filled ? "filled" : ""}" style="--bulk-accent:${accent}" data-bulk-mode="${mode}" data-tag="${tagPrefix}_mode_${mode}">${bulkModeLabel(mode)}</button>`;
+    })
+    .join("");
+}
+
 export function bulkSelectorHTML(props: BulkSelectorProps): string {
   const selected = props.selectedMode ?? "1";
   const tagPrefix = props.tagPrefix ?? "bulk";
