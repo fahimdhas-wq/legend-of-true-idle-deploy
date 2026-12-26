@@ -1,4 +1,6 @@
-// TierStars.ts — minimal stub for GenesisScreen
+import { colorFor as beastRankColor, glowFor as beastRankGlow } from "../../core/BeastRankConfig";
+
+// TierStars.ts — beast star row, ported from Kotlin ui/components/TierStars.kt
 
 export interface TierStarsProps {
   stars: number;
@@ -6,24 +8,12 @@ export interface TierStarsProps {
   accent: string;
 }
 
-const BEAST_RANK_HSL: readonly string[] = [
-  "hsl(210, 10%, 66%)",
-  "hsl(146, 52%, 62%)",
-  "hsl(199, 68%, 64%)",
-  "hsl(270, 60%, 68%)",
-  "hsl(40, 86%, 62%)",
-  "hsl(344, 72%, 66%)",
-  "hsl(214, 20%, 90%)",
-];
-
 export function beastStarColor(rank: number): string {
-  const idx = Math.max(1, Math.min(7, rank)) - 1;
-  return BEAST_RANK_HSL[idx];
+  return beastRankColor(rank);
 }
 
 export function beastStarGlow(rank: number): number {
-  const known = Math.max(1, Math.min(7, rank));
-  return 0.10 + 0.34 * (0.25 + 0.75 * ((known - 1) / 6));
+  return 0.10 + 0.34 * beastRankGlow(rank);
 }
 
 export function beastStarRowHTML(
